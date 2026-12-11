@@ -112,7 +112,7 @@ docs/YYYY-MM-DD-<slug>/
 
 インライン SVG で書き、`.fig` でラップして `.figcap` を付ける。外部ファイルや画像は使わない。
 
-**例外：依頼者がイラストを用意した場合だけ、画像を置いてよい。**`docs/<slug>/` に置き（横 1200px 程度の webp）、解説の中に `<figure class="illus"><img src="./xxx.webp" width=… height=… alt="…"><figcaption class="figcap">…</figcaption></figure>` で入れる。`alt` は必須（`check.py` が見る）。タップで拡大でき、`standalone.html` には builder が画像を埋め込む。**イラストの中に日本語の文字があるものは日本語版にだけ置く**（英語版には英語の文字のものが届いたら置く）。たとえを描いたものなら `.figcap` に「たとえを絵にしたもの」「実際の画面ではない」と書く
+**例外：依頼者がイラストを用意した場合だけ、画像を置いてよい。**`docs/<slug>/` に置き（横 1200px 程度の webp）、解説の中に `<figure class="illus"><img src="./xxx.webp" width=… height=… alt="…"><figcaption class="figcap">…</figcaption></figure>` で入れる。`alt` は必須（`check.py` が見る）。タップで拡大でき、`standalone.html` には builder が画像を埋め込む。**イラストの中に日本語の文字があるものは日本語版にだけ置く**（英語版には英語の文字のものが届いたら置く。ファイル名は `xxx-en.webp`）。たとえを描いたものなら `.figcap` に「たとえを絵にしたもの」「実際の画面ではない」と書く
 
 ```html
 <div class="fig">
