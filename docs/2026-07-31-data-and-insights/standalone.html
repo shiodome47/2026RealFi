@@ -1,3 +1,5 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RealFi Office Hours — Data &amp; Insights / データ回</title>
 <style>
 /* Cardano セッションのアーカイブ — 共通スタイル */
@@ -438,6 +440,89 @@ code {
 
 .figcap strong { color: var(--text); }
 
+/* 図の拡大（docs/assets/fig-zoom.js が使う）。
+   スマホでは図が画面幅まで縮んで文字が小さくなるので、タップで全画面に広げられるようにする */
+.fig svg { cursor: zoom-in; }
+
+.fig-zoom {
+  display: block;
+  margin: 0.6rem 0 0 auto;
+  padding: 0.2rem 0.75rem;
+  font: inherit;
+  font-size: 0.75rem;
+  color: var(--accent);
+  background: none;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.fig-zoom:hover { background: var(--accent-soft); }
+.fig-zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.fig-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.fig-overlay-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.8rem;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.fig-overlay-close {
+  font: inherit;
+  font-size: 0.875rem;
+  padding: 0.3rem 0.9rem;
+  color: var(--text);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.fig-overlay-hint {
+  margin-right: auto;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.fig-overlay-hint[hidden] { display: none; }
+
+.fig-overlay-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.fig-overlay-stage {
+  flex: 1;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 1rem;
+}
+
+/* 図は固定の幅で描く。画面より広ければ横にスクロールする（はみ出した分は左から見える） */
+.fig-overlay-inner {
+  width: max-content;
+  margin: 0 auto;
+}
+.fig-overlay-inner svg {
+  display: block;
+  width: 960px;
+  max-width: none;
+  height: auto;
+  overflow: visible;
+  cursor: default;
+}
+
+.fig-overlay-stage .figcap {
+  max-width: 40rem;
+  margin: 1rem auto 0;
+}
+
 /* SVG 内で使う共通クラス */
 
 .d-box { fill: var(--surface-alt); stroke: var(--border); stroke-width: 1; }
@@ -768,6 +853,7 @@ footer {
 @media print {
   body { background: #fff; color: #000; }
   .docnav { display: none; }
+  .fig-zoom, .fig-overlay { display: none; }
 }
 
 /* ===== 単一ページ版（1 ファイル完結）用の追加 ===== */
@@ -3462,3 +3548,133 @@ details.part > summary.part-head:focus-visible { outline: 2px solid var(--accent
 </footer>
 
 </div>
+
+<script>
+// 図をタップ（クリック）で拡大する。
+// 各回のまとめページは <script src="../assets/fig-zoom.js" defer> で読み込み、
+// standalone.html には tools/build_standalone.py がこの中身をそのまま埋め込む。
+//
+// スマホでは図が画面幅まで縮むので、図の中の文字は本文の半分ほどになる。
+// 拡大表示では図を固定の幅（CSS の .fig-overlay-inner svg）で描き、はみ出した分は
+// スクロールで見せる。ピンチでの拡大もそのまま使える。
+(function () {
+  'use strict';
+
+  var TEXT = {
+    ja: { close: '閉じる', closeLabel: '拡大表示を閉じる', hint: '横にスクロールすると全体が見られます' },
+    en: { close: 'Close', closeLabel: 'Close the enlarged figure', hint: 'Scroll sideways to see the whole figure' }
+  };
+
+  function lang() {
+    return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'ja';
+  }
+
+  var overlay = null;
+  var lastFocus = null;
+  var prevOverflow = '';
+
+  function focusables() {
+    return overlay ? overlay.querySelectorAll('button, a[href]') : [];
+  }
+
+  function onKey(e) {
+    if (!overlay) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      close();
+    } else if (e.key === 'Tab') {
+      // 拡大表示の外にフォーカスが出ないようにする
+      var f = focusables();
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  }
+
+  function close() {
+    if (!overlay) return;
+    overlay.parentNode.removeChild(overlay);
+    overlay = null;
+    document.documentElement.style.overflow = prevOverflow;
+    document.removeEventListener('keydown', onKey);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  function open(fig, trigger) {
+    var svg = fig.querySelector('svg');
+    if (!svg) return;
+    if (overlay) close();
+    var t = TEXT[lang()];
+    lastFocus = trigger || document.activeElement;
+
+    overlay = document.createElement('div');
+    overlay.className = 'fig-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', svg.getAttribute('aria-label') || '');
+
+    var bar = document.createElement('div');
+    bar.className = 'fig-overlay-bar';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'fig-overlay-close';
+    btn.setAttribute('aria-label', t.closeLabel);
+    btn.textContent = '× ' + t.close;
+    btn.addEventListener('click', close);
+    var hint = document.createElement('span');
+    hint.className = 'fig-overlay-hint';
+    hint.textContent = t.hint;
+    hint.hidden = true;
+    bar.appendChild(hint);
+    bar.appendChild(btn);
+
+    var stage = document.createElement('div');
+    stage.className = 'fig-overlay-stage';
+    var inner = document.createElement('div');
+    inner.className = 'fig-overlay-inner';
+    inner.appendChild(svg.cloneNode(true));
+    stage.appendChild(inner);
+    var cap = fig.querySelector('.figcap');
+    if (cap) stage.appendChild(cap.cloneNode(true));
+
+    // 図の外側（余白）をタップしても閉じる。図そのものはスクロールや拡大の操作に使うので閉じない
+    stage.addEventListener('click', function (e) {
+      if (e.target === stage || e.target === inner) close();
+    });
+
+    overlay.appendChild(bar);
+    overlay.appendChild(stage);
+    document.body.appendChild(overlay);
+    // 図が画面より広いときだけ、横にスクロールできることを知らせる
+    hint.hidden = inner.scrollWidth <= stage.clientWidth;
+    prevOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKey);
+    btn.focus();
+  }
+
+  function init() {
+    var figs = document.querySelectorAll('.fig');
+    for (var i = 0; i < figs.length; i++) {
+      (function (fig) {
+        var svg = fig.querySelector('svg');
+        if (!svg || fig.querySelector('.fig-zoom')) return;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'fig-zoom';
+        // 表示中の言語のほうだけが読み上げ名になる（もう片方は display:none）
+        b.innerHTML = '<span aria-hidden="true">⤢</span> ' +
+          '<span class="l-ja">タップで拡大</span><span class="l-en">Tap to enlarge</span>';
+        b.addEventListener('click', function () { open(fig, b); });
+        svg.addEventListener('click', function () { open(fig, b); });
+        var cap = fig.querySelector('.figcap');
+        if (cap) fig.insertBefore(b, cap); else fig.appendChild(b);
+      })(figs[i]);
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>

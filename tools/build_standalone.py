@@ -15,6 +15,9 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 CSS = (DOCS / "assets" / "style.css").read_text().strip()
+# 図をタップで拡大する処理。通常のまとめページは ../assets/fig-zoom.js を読み込むが、
+# standalone.html は 1 ファイルで完結させるので中身を埋め込む。
+FIG_ZOOM = (DOCS / "assets" / "fig-zoom.js").read_text().strip()
 
 # standalone.html にだけ要るスタイル。通常の 3 ページでは使わないので
 # style.css には入れず、ここで足す。
@@ -111,7 +114,10 @@ def build(d):
     foot = foot.replace('</span><span class="l-en">', '<br>%s</span><span class="l-en">' % note_ja, 1)
     foot = foot.replace("</span></p>", "<br>%s</span></p>" % note_en, 1)
 
-    page = f"""{title and f"<title>{title}</title>"}
+    # スマホで開いたときにパソコン用の幅のまま縮まないよう、表示幅を端末に合わせる
+    page = f"""<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{title and f"<title>{title}</title>"}
 <style>
 {CSS}
 
@@ -175,6 +181,10 @@ def build(d):
 </footer>
 
 </div>
+
+<script>
+{FIG_ZOOM}
+</script>
 """
     d.joinpath("standalone.html").write_text(page)
     print("%s/standalone.html — %d bytes" % (d.name, len(page)))

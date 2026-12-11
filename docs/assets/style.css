@@ -436,6 +436,89 @@ code {
 
 .figcap strong { color: var(--text); }
 
+/* 図の拡大（docs/assets/fig-zoom.js が使う）。
+   スマホでは図が画面幅まで縮んで文字が小さくなるので、タップで全画面に広げられるようにする */
+.fig svg { cursor: zoom-in; }
+
+.fig-zoom {
+  display: block;
+  margin: 0.6rem 0 0 auto;
+  padding: 0.2rem 0.75rem;
+  font: inherit;
+  font-size: 0.75rem;
+  color: var(--accent);
+  background: none;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.fig-zoom:hover { background: var(--accent-soft); }
+.fig-zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.fig-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.fig-overlay-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.8rem;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.fig-overlay-close {
+  font: inherit;
+  font-size: 0.875rem;
+  padding: 0.3rem 0.9rem;
+  color: var(--text);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.fig-overlay-hint {
+  margin-right: auto;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.fig-overlay-hint[hidden] { display: none; }
+
+.fig-overlay-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.fig-overlay-stage {
+  flex: 1;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 1rem;
+}
+
+/* 図は固定の幅で描く。画面より広ければ横にスクロールする（はみ出した分は左から見える） */
+.fig-overlay-inner {
+  width: max-content;
+  margin: 0 auto;
+}
+.fig-overlay-inner svg {
+  display: block;
+  width: 960px;
+  max-width: none;
+  height: auto;
+  overflow: visible;
+  cursor: default;
+}
+
+.fig-overlay-stage .figcap {
+  max-width: 40rem;
+  margin: 1rem auto 0;
+}
+
 /* SVG 内で使う共通クラス */
 
 .d-box { fill: var(--surface-alt); stroke: var(--border); stroke-width: 1; }
@@ -766,4 +849,5 @@ footer {
 @media print {
   body { background: #fff; color: #000; }
   .docnav { display: none; }
+  .fig-zoom, .fig-overlay { display: none; }
 }

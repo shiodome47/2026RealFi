@@ -247,6 +247,10 @@ def check_page(path):
     if "lang-toggle" not in text:
         fail(rel, "言語トグルがない")
 
+    # 図はタップで拡大できるようにする（スマホでは図の文字が本文の半分ほどに縮むため）
+    if 'class="fig"' in text and "fig-zoom" not in text:
+        fail(rel, "図があるのに拡大の仕組み（fig-zoom.js）を読み込んでいない")
+
     return text
 
 
