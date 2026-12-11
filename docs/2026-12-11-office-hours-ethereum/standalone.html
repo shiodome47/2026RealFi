@@ -1157,6 +1157,8 @@ details.part > summary.part-head:focus-visible { outline: 2px solid var(--accent
 
 <p>Strike Finance については、「sUSDrf が無期限先物の取引ボールトのベース資産になったとき、とても人気のある商品で、かなり魅力的な利回りが得られた」と振り返られています。<a href="../2026-11-06-office-hours-money-flows/#strategies">#11</a> で小口の USDrf の 30% が Strike にあったのは、この統合の結果です。</p>
 
+<p><span class="badge">補足</span><strong>日本からは使えない場所です。</strong>コール後に確認したところ、Strike Finance の公式サイトの利用制限のページ（2026 年 10 月更新）では、日本は「現地の規制上の理由でサービスを制限する地域」に挙がっています。米国、英国、カナダ、韓国、シンガポール、香港、オーストラリア、EU の多くの国なども同じ扱いです。対象は、その国の国民・居住者、その国にいる人、その国で設立された法人で、VPN やプロキシで制限を回避することも禁じられています（<a href="https://www.strikefinance.org/restricted">strikefinance.org/restricted</a>、2026 年 12 月 11 日時点で確認）。コール中ではこの制限には触れられていません。</p>
+
 <p><span class="badge">補足</span>HT Digital は、ステーブルコインなどの準備資産の証明（プルーフ・オブ・リザーブ）を手がける会社で、会計事務所を母体としています。NAV Fund Services は、暗号資産のファンドで大きなシェアを持つファンド管理（基準価額の計算や報告）の会社です。<a href="../2026-09-11-cardano-seminar-realfi/">Cardano Seminar</a> では透明性の層として「ファンド管理者の NAV」と「独立したクレジット評価者」が挙げられていましたが、名前は出ていませんでした。この回の 2 社がそのどれにあたるかは、コール中では言われていません。</p>
 
 <h2 id="institutions">5. 機関投資家 — 審査と「TVL を増やす約束」</h2>
@@ -1313,7 +1315,23 @@ details.part > summary.part-head:focus-visible { outline: 2px solid var(--accent
 
 <p>「こういうものはどう育つのか。コミュニティ主導と機関主導はどのくらいの割合か」という問いに、Arrakis というプロトコルが公開した調査が挙げられました（「誰がやったか思い出せないが、たぶん Arrakis」という言い方です）。Ethena や Sky の USDS のような大きな利回り付きステーブルコインが、レバレッジのループでどう育ったかを分析したもの。</p>
 
-<p>例として Ethena が挙げられています。利回りを取引する Pendle と統合したとたん、USDe の PT トークンでループする人が現れ、それが Aave で「かなり魅力的な LTV」で担保として受け入れられ、TVL を大きく押し上げた。そしてポジションの大きさを見ると、<strong>「多くは機関のウォレットから来ているのがかなりはっきりしている」</strong>と。</p>
+<p>例として <a href="#defi-ethena">Ethena</a> が挙げられています。利回りを取引する <a href="#defi-pendle">Pendle</a> と統合したとたん、USDe の PT トークンでループする人が現れ、それが <a href="#defi-aave">Aave</a> で「かなり魅力的な LTV」で担保として受け入れられ、TVL を大きく押し上げた。そしてポジションの大きさを見ると、<strong>「多くは機関のウォレットから来ているのがかなりはっきりしている」</strong>と。</p>
+
+<details class="explain" id="defi-names">
+<summary>Ethena・Pendle・Aave とは — DeFi になじみのない人向けの説明を開く</summary>
+<div class="explain-body">
+  <p><span class="badge">補足</span>以下はこちらで足した解説です。コール中では 3 つとも説明なしに名前だけが挙がっています。</p>
+  <h4 id="defi-ethena">Ethena（イーセナ）— ドル建てトークン USDe を出しているプロジェクト</h4>
+  <p>USDe は 1 ドルを目指すトークンです。裏付けは銀行預金や国債ではなく、ETH などの暗号資産です。暗号資産を持つと同時に、先物で同じ額を売っておく（ショート）ことで、値上がりと値下がりを打ち消してドルの価値を保ちます。ステークした sUSDe には、先物の手数料（ファンディング・レート）などから利回りが付きます。<a href="../2026-09-11-cardano-seminar-realfi/#gens">Cardano Seminar</a> で「ベーシス取引」として説明されていた仕組みです。RealFi と比べると、RealFi の利回りは実世界の貸付から、Ethena の利回りは暗号資産の先物市場から来る、という違いがあります。</p>
+  <h4 id="defi-pendle">Pendle（ペンドル）— 利回りを「元本」と「利息」に切り分けて売り買いする場所</h4>
+  <p>利回りの付くトークンを、満期のある 2 枚に分けます。PT（Principal Token、元本トークン）は満期に元のトークン 1 枚と交換でき、それまでは割安で売られています。買った値段と満期の 1 枚の差が、あらかじめ決まった利回りになります。YT（Yield Token）は満期までの利回りを受け取る権利です。利付きの債券から「元本」と「利札」を切り離して別々に売るのと同じ発想です。PT-USDe を買えば、USDe の利回りを満期まで固定できます。</p>
+  <h4 id="defi-aave">Aave（アーベ）— Ethereum で最大級の貸し借りの場</h4>
+  <p>2 節で説明した Euler と同じレンディング・プロトコルで、Ethereum では最大級です。Cardano でいえば Liqwid にあたります。Aave は 2025 年はじめから、Pendle の PT（sUSDe や USDe の PT）を担保として受け入れ始め、その後も満期ごとに新しい PT を追加しています（Aave のガバナンスの記録、2026 年 12 月 11 日時点で確認）。</p>
+  <h4>3 つがつながると、何が起きたか</h4>
+  <p>PT-USDe を買う（利回りが固定される）→ Aave に担保として預ける → ステーブルコインを借りる → それでまた PT-USDe を買う……というループです。PT の固定利回りが借入金利より高いあいだは、元手あたりの利回りが上がります。この動きで、Aave に預けられた Ethena 関連の資産は 2025 年 8 月に約 66 億ドルに達したと報じられ、Aave のリスク管理を担う Chaos Labs は、相場が崩れたときにループが一斉にほどけると衝撃が増幅されると警告していました（The Block）。その後の Aave の議論では、PT の利回りと借入金利の差が薄い、あるいはマイナスになる時期もあると指摘されています。</p>
+  <p>一言でいうと、利回りの付くドル（Ethena）が、別の場所（Pendle）で「元本」に切り分けられ、さらに別の場所（Aave）で担保になる——この 3 段の組み合わせが TVL を押し上げた、というのが話し手の挙げた例です。Cardano にはまだ Pendle にあたるものがない、と <a href="#alphagrowth">3 節</a>で語られています。</p>
+</div>
+</details>
 
 <p>なぜ機関がループを使うのか。取引の会社や DeFi ファンドは期待リターン、つまり<strong>ハードルレート</strong>が高いので、「8〜10% のようなリターンを、何回かループして 14、15% 以上に近づけられることは、社内のハードルレートを満たすうえで魅力的になる」と説明されました。コール中ではこの言葉を「hurdle rate」と呼んでいます。</p>
 
@@ -1332,6 +1350,19 @@ details.part > summary.part-head:focus-visible { outline: 2px solid var(--accent
 <p>Ethereum に乗ったので、データの流れが DefiLlama に正しく反映されるよう取り組んでいる、とも述べられました。「多くの人が DefiLlama で利回りを探し、ステーブルコインの利回りを比べる」ので。一部はすでに整っている、と。</p>
 
 <p><span class="badge">補足</span>「トップ 10 に入っているはず」は、話し手自身が「前に見たときは」と時点を限定した言い方です。こちらでは確認していません。DefiLlama への掲載は <a href="../2026-07-31-data-and-insights/#transparency">#4</a> から to-do リストにあった項目です。</p>
+
+<details class="explain">
+<summary>Token Terminal と DefiLlama とは — どう違い、どう使うのかを開く</summary>
+<div class="explain-body">
+  <p><span class="badge">補足</span>以下はこちらで足した解説です。コール中では、Token Terminal は「ファンドや機関向けの大きなデータ提供者」、DefiLlama は「多くの人が利回りを探し、ステーブルコインの利回りを比べる場所」とだけ紹介されました。</p>
+  <h4>Token Terminal — 機関が見る「暗号資産の決算データ」</h4>
+  <p>ブロックチェーンやプロトコルの数字を、株式の決算資料のような形にそろえて見せるデータの会社です。手数料の収入、プロトコルの取り分、利用者数、TVL などを、同じ定義で横に並べて比べられます。ファンドや機関投資家のアナリストが、投資先を調べるときに使います。一部は無料で見られますが、詳しいデータや API は有料です。株の世界でいえば、証券会社のプロが使う情報端末にあたります。話し手によると、最近は利回りのダッシュボードを新しく作っていて、USDrf はそのトップ 10 に入っていたとのことです（<a href="https://tokenterminal.com">tokenterminal.com</a>）。</p>
+  <h4>DefiLlama — 個人が利回りを比べる「価格比較サイト」</h4>
+  <p>DeFi のプロトコルやチェーンに預けられている金額（TVL）を、無料で一覧できるサイトです。広告もなく、誰でも見られます。「Yields」のページでは、各プールの年率（APY）、預けられている額、対象の資産を並べて、絞り込みや並べ替えができます。たとえば「ステーブルコインだけ」「預け入れ 100 万ドル以上」と条件を付けて、利回りを比べられます。家電の価格比較サイトで、店ごとの値段を並べて見るのと同じ使い方です。</p>
+  <p>DefiLlama の利回りには注意点があります。表示される APY には、Merkl のような期間限定の報酬が含まれていることが多く、その時点の数字にすぎません（<a href="#now">2 節</a>）。また、預け入れの少ないプールほど数字が大きく振れます。比べるときは、報酬を除いた「基本の利回り」と、預けられている額を一緒に見るのが安全です（<a href="https://defillama.com/yields">defillama.com/yields</a>）。</p>
+  <p>一言でいうと、Token Terminal は機関が投資先を調べるための決算データ、DefiLlama は個人が利回りを見比べるための一覧表です。RealFi にとっては、どちらにも正しく載ることが、見つけてもらうための入口になります。</p>
+</div>
+</details>
 
 <h2 id="next">11. 2027 年に向けて</h2>
 <p class="deck">他のチェーンは「投資対効果しだい」。届け先を増やし、コミュニティには「使って、意見を」。</p>
@@ -1630,6 +1661,8 @@ details.part > summary.part-head:focus-visible { outline: 2px solid var(--accent
 
 <p>On Strike Finance: “when sUSDrf became a base asset in their perps trading vaults, that was a very popular product, and you could earn some really attractive yields there.” The 30% of retail USDrf on Strike in <a href="../2026-11-06-office-hours-money-flows/#en-strategies">#11</a> is the result of that integration.</p>
 
+<p><span class="badge">added</span> <strong>Not available from Japan.</strong> Checked after the call: Strike Finance’s official restricted-jurisdictions page (updated October 2026) lists Japan among the “jurisdictions where services are restricted due to local regulatory requirements,” alongside the United States, the United Kingdom, Canada, South Korea, Singapore, Hong Kong, Australia and many EU countries. The restriction covers citizens and residents, anyone physically located there, and entities incorporated there, and using a VPN or proxy to get around it is prohibited (<a href="https://www.strikefinance.org/restricted">strikefinance.org/restricted</a>, checked 11 December 2026). The restriction was not mentioned on the call.</p>
+
 <p><span class="badge">added</span> HT Digital provides proof-of-reserves attestation for stablecoins and similar assets, and grew out of an accounting firm. NAV Fund Services is a fund administrator (NAV calculation and reporting) with a large share of crypto funds. The <a href="../2026-09-11-cardano-seminar-realfi/">Cardano Seminar</a> listed a “fund administrator NAV” and an “independent credit evaluator” among the layers of transparency without naming them; which of those, if any, these two firms fill was not said on this call.</p>
 
 <h2 id="en-institutions">5. Institutions — diligence and “commitments to grow TVL”</h2>
@@ -1786,7 +1819,23 @@ details.part > summary.part-head:focus-visible { outline: 2px solid var(--accent
 
 <p>Asked how such stablecoins grow, and how much is community-driven versus institutional, the speaker pointed to research published by a protocol called Arrakis (“I can’t remember who it was done by — I think Arrakis”) on how large yield-bearing stablecoins such as Ethena and Sky’s USDS grew through leveraged looping.</p>
 
-<p>Ethena was the example: once it integrated with Pendle, a yield-trading protocol, people began looping USDe’s PT tokens, which were accepted on Aave “at very attractive LTVs,” and that pushed Ethena’s TVL up. Looking at position sizes, <strong>“it’s pretty clear that a lot of this comes from institutional wallets.”</strong></p>
+<p><a href="#en-defi-ethena">Ethena</a> was the example: once it integrated with <a href="#en-defi-pendle">Pendle</a>, a yield-trading protocol, people began looping USDe’s PT tokens, which were accepted on <a href="#en-defi-aave">Aave</a> “at very attractive LTVs,” and that pushed Ethena’s TVL up. Looking at position sizes, <strong>“it’s pretty clear that a lot of this comes from institutional wallets.”</strong></p>
+
+<details class="explain" id="en-defi-names">
+<summary>Ethena, Pendle and Aave — open a plain-language explanation</summary>
+<div class="explain-body">
+  <p><span class="badge">added</span> The explanation below is ours. On the call, all three were named without explanation.</p>
+  <h4 id="en-defi-ethena">Ethena — the project behind the dollar token USDe</h4>
+  <p>USDe aims to be worth one dollar. It is backed not by bank deposits or Treasuries but by crypto such as ETH: Ethena holds the crypto and at the same time sells the same amount in futures (a short), so that rises and falls cancel out and the dollar value holds. Staked USDe (sUSDe) earns a yield, mainly from the futures funding rate. It is the “basis trade” described at the <a href="../2026-09-11-cardano-seminar-realfi/#en-gens">Cardano Seminar</a>. The contrast with RealFi: RealFi’s yield comes from real-world lending, Ethena’s from the crypto futures market.</p>
+  <h4 id="en-defi-pendle">Pendle — where yield is split into “principal” and “interest” and traded</h4>
+  <p>Pendle splits a yield-bearing token into two pieces with a maturity date. The PT (principal token) can be swapped for one original token at maturity and trades at a discount until then; the gap between what you pay and the one token at maturity is a fixed yield. The YT (yield token) is the right to the yield until maturity. It is the same idea as stripping a coupon bond into its principal and its coupons and selling them separately. Buying PT-USDe locks in USDe’s yield until maturity.</p>
+  <h4 id="en-defi-aave">Aave — one of the largest lending markets on Ethereum</h4>
+  <p>A lending protocol like Euler (section 2), and one of the largest on Ethereum — on Cardano, think Liqwid. From early 2025 Aave began accepting Pendle PTs (on sUSDe and USDe) as collateral, adding new PTs for each maturity since (Aave governance records, checked 11 December 2026).</p>
+  <h4>What happened when the three connected</h4>
+  <p>Buy PT-USDe (yield fixed) → post it on Aave as collateral → borrow stablecoins → buy more PT-USDe … a loop. While the PT’s fixed yield stays above the borrow rate, the return on the capital rises. Through this, Ethena-linked deposits on Aave were reported at about $6.6 billion in August 2025, and Chaos Labs, Aave’s risk manager, warned that loops unwinding together in a downturn could amplify a shock (The Block). Later Aave discussions noted periods when the spread between PT yields and borrow rates was thin or negative.</p>
+  <p>In one line: a yield-bearing dollar (Ethena), split into “principal” in one place (Pendle), used as collateral in another (Aave) — that three-step combination pushed TVL up, in the speaker’s example. Cardano has no Pendle equivalent yet, as <a href="#en-alphagrowth">section 3</a> noted.</p>
+</div>
+</details>
 
 <p>Why institutions loop: trading shops and DeFi funds have high return expectations — <strong>hurdle rates</strong>, the call’s term — so “being able to leverage returns like ours of 8 to 10% into something that, with a few of these loops, gets closer to 14, 15 plus percent” helps them meet their internal hurdle.</p>
 
@@ -1805,6 +1854,19 @@ details.part > summary.part-head:focus-visible { outline: 2px solid var(--accent
 <p>Now that RealFi is on Ethereum, the team is also working to make sure its data is correctly reflected on DefiLlama, “where a lot of people do their yield shopping and compare yields across different stablecoins.” Some of that is already in place.</p>
 
 <p><span class="badge">added</span> “In the top 10, hopefully” was dated by the speaker himself (“last time I looked”); it has not been checked here. DefiLlama listing has been on the to-do list since <a href="../2026-07-31-data-and-insights/#en-transparency">#4</a>.</p>
+
+<details class="explain">
+<summary>Token Terminal and DefiLlama — how they differ and how to use them</summary>
+<div class="explain-body">
+  <p><span class="badge">added</span> The explanation below is ours. On the call, Token Terminal was introduced only as “a big data provider to funds and institutions,” and DefiLlama as where “a lot of people do their yield shopping and compare yields across stablecoins.”</p>
+  <h4>Token Terminal — “financial statements” for crypto, used by institutions</h4>
+  <p>A data company that presents blockchains and protocols the way company filings present businesses: fee income, the protocol’s own revenue, users, TVL and so on, under consistent definitions so they can be compared side by side. Analysts at funds and institutions use it to research investments. Some of it is free; the detailed data and the API are paid. In stock-market terms, it is the professional data terminal on an analyst’s desk. According to the speaker, it recently built a yield dashboard, where USDrf was in the top 10 (<a href="https://tokenterminal.com">tokenterminal.com</a>).</p>
+  <h4>DefiLlama — a price-comparison site for yields, used by individuals</h4>
+  <p>A free site, with no ads, that lists how much money is deposited (TVL) in DeFi protocols and chains. Its “Yields” page lists each pool’s annual rate (APY), the amount deposited and the asset, with filters and sorting — for example “stablecoins only” and “at least $1 million deposited.” It is used the way a price-comparison site is used to line up shops’ prices.</p>
+  <p>One caution: the APYs on DefiLlama often include limited-time rewards such as Merkl campaigns, and are only a snapshot (<a href="#en-now">section 2</a>). Pools with little deposited swing the most. When comparing, look at the base yield without rewards together with the amount deposited (<a href="https://defillama.com/yields">defillama.com/yields</a>).</p>
+  <p>In one line: Token Terminal is the financial data institutions use to research, DefiLlama the table individuals use to compare yields. For RealFi, being listed correctly on both is how it gets found.</p>
+</div>
+</details>
 
 <h2 id="en-next">11. Looking ahead to 2027</h2>
 <p class="deck">Other chains: “an ROI question.” More places to find USDrf. For the community: try it, and say what is clunky.</p>
@@ -3064,7 +3126,23 @@ details.part > summary.part-head:focus-visible { outline: 2px solid var(--accent
     }
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  // （図の拡大とは別の小さな処理）ページ内リンクの飛び先が、閉じた折りたたみ（details）の
+  // 中にあるときは開いてから見せる。本文の用語に付けたリンクから解説へ飛べるようにするため。
+  function openHash() {
+    if (!location.hash) return;
+    var el = null;
+    try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { return; }
+    if (!el) return;
+    var opened = false;
+    for (var n = el; n; n = n.parentElement) {
+      if (n.tagName === 'DETAILS' && !n.open) { n.open = true; opened = true; }
+    }
+    if (opened) el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openHash);
+
+  function start() { init(); openHash(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();
 </script>

@@ -3588,7 +3588,23 @@ details.part > summary.part-head:focus-visible { outline: 2px solid var(--accent
     }
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  // （図の拡大とは別の小さな処理）ページ内リンクの飛び先が、閉じた折りたたみ（details）の
+  // 中にあるときは開いてから見せる。本文の用語に付けたリンクから解説へ飛べるようにするため。
+  function openHash() {
+    if (!location.hash) return;
+    var el = null;
+    try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { return; }
+    if (!el) return;
+    var opened = false;
+    for (var n = el; n; n = n.parentElement) {
+      if (n.tagName === 'DETAILS' && !n.open) { n.open = true; opened = true; }
+    }
+    if (opened) el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openHash);
+
+  function start() { init(); openHash(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();
 </script>

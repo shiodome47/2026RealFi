@@ -448,11 +448,13 @@ def main():
                 if n_ja != n_en:
                     fail(rel, ".%s の数が日英で違う（ja=%d / en=%d）" % (cls, n_ja, n_en))
             for block, tag in ((ja_block, "日本語"), (en_block, "英語")):
-                hs = re.findall(r'<h2 id="([^"]+)"', block)
+                # 飛び先は同じ言語のブロックの中に限る（節見出しのほか、解説の中の小見出しも可）。
+                # 日本語の本文から英語版の id に飛ぶような取り違えを落とす
+                hs = re.findall(r'\sid="([^"]+)"', block)
                 anchors = [a[1:] for a in re.findall(r'href="(#[^"]+)"', block)]
                 missing = [a for a in anchors if a not in hs]
                 if missing:
-                    fail(rel, "%s版の目次リンクの飛び先がない: %s" % (tag, ", ".join(missing)))
+                    fail(rel, "%s版のページ内リンクの飛び先が同じ言語のブロックにない: %s" % (tag, ", ".join(missing)))
 
     # 英語全文と日本語全文は同じ分割にする
     for en in sorted(DOCS.glob("*/transcript-en.html")):
