@@ -436,6 +436,20 @@ code {
 
 .figcap strong { color: var(--text); }
 
+/* 解説の中のイラスト（画像）。図（.fig の SVG）とは別。文字がイラストの中にあるので、
+   日本語の文字が入ったものは日本語版にだけ置く */
+.illus { margin: 1rem 0 0.4rem; }
+.illus img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: zoom-in;
+}
+.illus .figcap { margin-top: 0.6rem; }
+
 /* 図の拡大（docs/assets/fig-zoom.js が使う）。
    スマホでは図が画面幅まで縮んで文字が小さくなるので、タップで全画面に広げられるようにする */
 .fig svg { cursor: zoom-in; }
@@ -504,6 +518,12 @@ code {
 .fig-overlay-inner {
   width: max-content;
   margin: 0 auto;
+}
+.fig-overlay-inner img {
+  display: block;
+  width: 1200px;
+  max-width: none;
+  height: auto;
 }
 .fig-overlay-inner svg {
   display: block;

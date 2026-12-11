@@ -213,6 +213,18 @@ def check_page(path):
     if len(markers) != len(set(markers)):
         fail(rel, "SVG の marker id が重複している（矢印が別の図に化ける）")
 
+    # 画像（解説のイラスト）は、ファイルがあること・代わりの文（alt）があることを見る
+    for tag in re.findall(r"<img\b[^>]*>", text):
+        m = re.search(r'src="([^"]+)"', tag)
+        if not m:
+            fail(rel, "img に src がない")
+            continue
+        src = m.group(1)
+        if not src.startswith(("http", "data:")) and not (path.parent / src).exists():
+            fail(rel, "画像がない: %s" % src)
+        if not re.search(r'alt="[^"]+"', tag):
+            fail(rel, "画像に alt がない: %s" % src[:40])
+
     for href in re.findall(r'href="([^"]+)"', text):
         if href.startswith(("http", "mailto")):
             continue

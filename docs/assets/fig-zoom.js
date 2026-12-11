@@ -1,4 +1,4 @@
-// 図をタップ（クリック）で拡大する。
+// 図（.fig の SVG）と解説のイラスト（.illus の画像）をタップ（クリック）で拡大する。
 // 各回のまとめページは <script src="../assets/fig-zoom.js" defer> で読み込み、
 // standalone.html には tools/build_standalone.py がこの中身をそのまま埋め込む。
 //
@@ -50,7 +50,7 @@
   }
 
   function open(fig, trigger) {
-    var svg = fig.querySelector('svg');
+    var svg = fig.querySelector('svg, img');
     if (!svg) return;
     if (overlay) close();
     var t = TEXT[lang()];
@@ -60,7 +60,7 @@
     overlay.className = 'fig-overlay';
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-label', svg.getAttribute('aria-label') || '');
+    overlay.setAttribute('aria-label', svg.getAttribute('aria-label') || svg.getAttribute('alt') || '');
 
     var bar = document.createElement('div');
     bar.className = 'fig-overlay-bar';
@@ -103,10 +103,10 @@
   }
 
   function init() {
-    var figs = document.querySelectorAll('.fig');
+    var figs = document.querySelectorAll('.fig, .illus');
     for (var i = 0; i < figs.length; i++) {
       (function (fig) {
-        var svg = fig.querySelector('svg');
+        var svg = fig.querySelector('svg, img');
         if (!svg || fig.querySelector('.fig-zoom')) return;
         var b = document.createElement('button');
         b.type = 'button';

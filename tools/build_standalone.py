@@ -8,6 +8,7 @@
 まとめや全文を直したら必ずこれを流す。
 """
 
+import base64
 import pathlib
 import re
 import sys
@@ -71,6 +72,22 @@ def content(path):
 
 def between(text, start, end):
     return text[text.index(start):text.index(end)].strip()
+
+
+MIME = {".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg",
+        ".jpeg": "image/jpeg", ".svg": "image/svg+xml"}
+
+
+def inline_images(html, d):
+    """まとめページの画像（相対パス）を data URI にして埋め込む。standalone.html を 1 ファイルで完結させるため。"""
+    def rep(m):
+        src = m.group(1)
+        if src.startswith(("http", "data:", "/")):
+            return m.group(0)
+        f = (d / src).resolve()
+        data = base64.b64encode(f.read_bytes()).decode()
+        return '<img src="data:%s;base64,%s"' % (MIME[f.suffix.lower()], data)
+    return re.sub(r'<img src="([^"]+)"', rep, html)
 
 
 def build(d):
@@ -186,6 +203,7 @@ def build(d):
 {FIG_ZOOM}
 </script>
 """
+    page = inline_images(page, d)
     d.joinpath("standalone.html").write_text(page)
     print("%s/standalone.html — %d bytes" % (d.name, len(page)))
 

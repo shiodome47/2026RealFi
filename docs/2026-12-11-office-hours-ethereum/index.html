@@ -177,14 +177,20 @@
 <p class="term-name">Euler <small>オイラー</small></p>
 <p><span class="badge">補足</span>Ethereum 上の貸し借り（レンディング）のプロトコルです。お金を預けた人が利息を受け取り、担保を入れた人がそのお金を借ります。Cardano でいえば、#10・#11 で何度も出てきた <a href="../2026-11-06-office-hours-money-flows/#supply">Liqwid</a> と同じ役割の場所です。</p>
 <p>Liqwid との大きな違いは作りです。Liqwid ではプロトコルが市場ごとの条件を決めますが、Euler（現在の v2）では誰でも「ボールト」という貸し借りの器を作れて、その条件——どの担保を受け入れ、いくらまで貸し、いつ清算するか——をボールトごとの<a href="#alphagrowth">キュレーター</a>が決めます。RealFi の sUSDrf を担保にするボールトは、AlphaGrowth がキュレーターです。ショッピングモールにたとえると、Euler が建物、ボールトがテナント、キュレーターがそのテナントの店長です。同じ建物の中でも、店ごとに品ぞろえと値段が違います。</p>
+<figure class="illus">
+<img src="./euler-mall.webp" width="1200" height="800" loading="lazy" alt="Euler をショッピングモールにたとえたイラスト。建物の看板に「Euler 貸し借りの共通基盤」。3 つの店が並び、左右は「Vault A」「Vault C」（別のレンディング市場）、中央は「Vault B」で看板に「RealFi 担保：sUSDrf」。各店にはキュレーター（店長）がいて、中央の店の店長は「AlphaGrowth」">
+<figcaption class="figcap"><span class="badge">補足</span>上のたとえを絵にしたものです。建物が Euler、それぞれの店がボールト、店長がキュレーター。RealFi の sUSDrf を担保にする店の店長が AlphaGrowth です。ほかの店（Vault A・C）は説明のための架空のもので、実際の画面ではありません。</figcaption>
+</figure>
 <p>経歴も知っておくとよい点です。Euler は 2023 年 3 月に約 1 億 9,700 万ドルを失う攻撃を受け（資金の大半はのちに返還されたと報じられています）、2024 年に多数の監査を経て、いまのモジュール型の v2 として再出発しました（The Block、CoinDesk などの報道、2026 年 12 月 11 日時点で確認）。一言でいうと、Ethereum 版の Liqwid で、条件を決める人がボールトごとに別にいる場所です。</p>
 </div>
 
-<p>報酬について、「今 Merkl に行けば数百 % の APY が見える。人々にこうしたことをやってもらうためだ」と述べられました。<span class="badge">補足</span>この数字は、2 週間で約 2 万ドルという報酬を、その時点の預け入れ額で割って年率に直したものです。預け入れが増えれば下がり、キャンペーンが終われば消えます。RealFi の利回りとして示された数字は、別に「sUSDrf で 8〜10% 前後が目標」です。どちらも約束ではありません。</p>
+<p>報酬について、「今 <a href="#term-merkl">Merkl</a> に行けば数百 % の APY が見える。人々にこうしたことをやってもらうためだ」と述べられました。<span class="badge">補足</span>この数字は、2 週間で約 2 万ドルという報酬を、その時点の預け入れ額で割って年率に直したものです。預け入れが増えれば下がり、キャンペーンが終われば消えます。RealFi の利回りとして示された数字は、別に「sUSDrf で 8〜10% 前後が目標」です。どちらも約束ではありません。</p>
 
-<div class="term">
-<p class="term-name">Merkl</p>
-<p><span class="badge">補足</span>多くのチェーンやプロトコルが、インセンティブのキャンペーンを載せる報酬配布のプラットフォームです。コール中では「大きなインセンティブと報酬のプラットフォーム」と紹介されました。プロトコル側が「このプールに流動性を入れた人に、この期間、この額を配る」と設定し、条件を満たした人が Merkl から報酬を受け取る仕組みです。スーパーの期間限定のポイント 5 倍キャンペーンに近いもので、期間が終われば上乗せはなくなります。</p>
+<div class="term" id="term-merkl">
+<p class="term-name">Merkl <small>マークル</small></p>
+<p><span class="badge">補足</span>多くのチェーンやプロトコルが、インセンティブのキャンペーンを載せる報酬配布のプラットフォームです。コール中では「大きなインセンティブと報酬のプラットフォーム」と紹介されました。プロトコル側が「このプールに流動性を入れた人に、この期間、この額を配る」というキャンペーンを作り、条件を満たした人が Merkl から報酬を受け取ります。RealFi の場合は、Uniswap のプールに流動性を出す人や、Euler に USDC を貸す人が対象で、報酬は USDC で支払われる、と説明されました。</p>
+<p>使い方は、対象のプールやボールトに預けたのと<strong>同じウォレット</strong>で Merkl のサイトにつなぐだけです。報酬はおよそ 2 時間ごとに計算され、8 時間ごとにオンチェーンに反映されます。複数のキャンペーンの報酬をまとめて 1 回の取引で受け取れて、毎回受け取る必要はありません（ただし受け取りには期限があり、公式の説明では 1 年以内）。サイトの一覧に出る APR は、その時点の報酬と預け入れ額から計算した数字なので、人が増えれば下がり、キャンペーンが終われば消えます（<a href="https://merkl.xyz">merkl.xyz</a>、公式ドキュメントで 2026 年 12 月 11 日に確認）。</p>
+<p>スーパーの期間限定の「ポイント 5 倍キャンペーン」に近いもので、期間が終われば上乗せはなくなります。一言でいうと、プロトコルが配る「おまけ」の受け取り窓口です。</p>
 </div>
 
 <h2 id="alphagrowth">3. AlphaGrowth と「キュレーター」</h2>
@@ -452,7 +458,7 @@
   <p>ブロックチェーンやプロトコルの数字を、株式の決算資料のような形にそろえて見せるデータの会社です。手数料の収入、プロトコルの取り分、利用者数、TVL などを、同じ定義で横に並べて比べられます。ファンドや機関投資家のアナリストが、投資先を調べるときに使います。一部は無料で見られますが、詳しいデータや API は有料です。株の世界でいえば、証券会社のプロが使う情報端末にあたります。話し手によると、最近は利回りのダッシュボードを新しく作っていて、USDrf はそのトップ 10 に入っていたとのことです（<a href="https://tokenterminal.com">tokenterminal.com</a>）。</p>
   <h4>DefiLlama — 個人が利回りを比べる「価格比較サイト」</h4>
   <p>DeFi のプロトコルやチェーンに預けられている金額（TVL）を、無料で一覧できるサイトです。広告もなく、誰でも見られます。「Yields」のページでは、各プールの年率（APY）、預けられている額、対象の資産を並べて、絞り込みや並べ替えができます。たとえば「ステーブルコインだけ」「預け入れ 100 万ドル以上」と条件を付けて、利回りを比べられます。家電の価格比較サイトで、店ごとの値段を並べて見るのと同じ使い方です。</p>
-  <p>DefiLlama の利回りには注意点があります。表示される APY には、Merkl のような期間限定の報酬が含まれていることが多く、その時点の数字にすぎません（<a href="#now">2 節</a>）。また、預け入れの少ないプールほど数字が大きく振れます。比べるときは、報酬を除いた「基本の利回り」と、預けられている額を一緒に見るのが安全です（<a href="https://defillama.com/yields">defillama.com/yields</a>）。</p>
+  <p>DefiLlama の利回りには注意点があります。表示される APY には、<a href="#term-merkl">Merkl</a> のような期間限定の報酬が含まれていることが多く、その時点の数字にすぎません（<a href="#now">2 節</a>）。また、預け入れの少ないプールほど数字が大きく振れます。比べるときは、報酬を除いた「基本の利回り」と、預けられている額を一緒に見るのが安全です（<a href="https://defillama.com/yields">defillama.com/yields</a>）。</p>
   <p>一言でいうと、Token Terminal は機関が投資先を調べるための決算データ、DefiLlama は個人が利回りを見比べるための一覧表です。RealFi にとっては、どちらにも正しく載ることが、見つけてもらうための入口になります。</p>
 </div>
 </details>
@@ -684,11 +690,13 @@
 <p>Its history is worth knowing too. Euler lost about $197 million to an exploit in March 2023 (most of it was reported to have been returned), and relaunched in 2024 as today’s modular v2 after many audits (reported by The Block, CoinDesk and others; checked 11 December 2026). In one line: an Ethereum counterpart to Liqwid, where a separate party sets the terms for each vault.</p>
 </div>
 
-<p>On rewards: “right now, if you go on Merkl, you’ll see there’s multi-100% APYs, because we’re getting people to do these things.” <span class="badge">added</span> That figure is about $20,000 of two-week rewards divided by what is deposited at the moment, then annualised. It falls as deposits grow and disappears when a campaign ends. The yield figure RealFi gave for itself is separate: “targeting around 8 to 10% APY on sUSDrf.” Neither is a promise.</p>
+<p>On rewards: “right now, if you go on <a href="#en-term-merkl">Merkl</a>, you’ll see there’s multi-100% APYs, because we’re getting people to do these things.” <span class="badge">added</span> That figure is about $20,000 of two-week rewards divided by what is deposited at the moment, then annualised. It falls as deposits grow and disappears when a campaign ends. The yield figure RealFi gave for itself is separate: “targeting around 8 to 10% APY on sUSDrf.” Neither is a promise.</p>
 
-<div class="term">
+<div class="term" id="en-term-merkl">
 <p class="term-name">Merkl</p>
-<p><span class="badge">added</span> A reward-distribution platform where many chains and protocols post their incentive campaigns — “a big incentives and rewards platform,” as the call put it. A protocol sets “pay this much, over this period, to people who put liquidity in this pool,” and anyone who meets the condition claims through Merkl. It is close to a shop’s limited-time “five-times points” offer: when the period ends, the extra stops.</p>
+<p><span class="badge">added</span> A reward-distribution platform where many chains and protocols post their incentive campaigns — “a big incentives and rewards platform,” as the call put it. A protocol creates a campaign — “pay this much, over this period, to people who put liquidity in this pool” — and anyone who meets the condition claims through Merkl. For RealFi, it covers people who provide liquidity to the Uniswap pools and people who lend USDC on Euler, and the rewards are paid in USDC, it was said.</p>
+<p>To use it, connect to the Merkl site with <strong>the same wallet</strong> you deposited with. Rewards are computed roughly every two hours and posted on-chain every eight; rewards from several campaigns can be claimed together in one transaction, and there is no need to claim each time (though claims have a deadline — within a year, per the official docs). The APR shown in its listings is computed from the current rewards and deposits, so it falls as more people join and disappears when a campaign ends (<a href="https://merkl.xyz">merkl.xyz</a>; official documentation checked 11 December 2026).</p>
+<p>It is close to a shop’s limited-time “five-times points” offer: when the period ends, the extra stops. In one line: the counter where you collect the extras a protocol hands out.</p>
 </div>
 
 <h2 id="en-alphagrowth">3. AlphaGrowth and the “curator”</h2>
@@ -956,7 +964,7 @@
   <p>A data company that presents blockchains and protocols the way company filings present businesses: fee income, the protocol’s own revenue, users, TVL and so on, under consistent definitions so they can be compared side by side. Analysts at funds and institutions use it to research investments. Some of it is free; the detailed data and the API are paid. In stock-market terms, it is the professional data terminal on an analyst’s desk. According to the speaker, it recently built a yield dashboard, where USDrf was in the top 10 (<a href="https://tokenterminal.com">tokenterminal.com</a>).</p>
   <h4>DefiLlama — a price-comparison site for yields, used by individuals</h4>
   <p>A free site, with no ads, that lists how much money is deposited (TVL) in DeFi protocols and chains. Its “Yields” page lists each pool’s annual rate (APY), the amount deposited and the asset, with filters and sorting — for example “stablecoins only” and “at least $1 million deposited.” It is used the way a price-comparison site is used to line up shops’ prices.</p>
-  <p>One caution: the APYs on DefiLlama often include limited-time rewards such as Merkl campaigns, and are only a snapshot (<a href="#en-now">section 2</a>). Pools with little deposited swing the most. When comparing, look at the base yield without rewards together with the amount deposited (<a href="https://defillama.com/yields">defillama.com/yields</a>).</p>
+  <p>One caution: the APYs on DefiLlama often include limited-time rewards such as <a href="#en-term-merkl">Merkl</a> campaigns, and are only a snapshot (<a href="#en-now">section 2</a>). Pools with little deposited swing the most. When comparing, look at the base yield without rewards together with the amount deposited (<a href="https://defillama.com/yields">defillama.com/yields</a>).</p>
   <p>In one line: Token Terminal is the financial data institutions use to research, DefiLlama the table individuals use to compare yields. For RealFi, being listed correctly on both is how it gets found.</p>
 </div>
 </details>
