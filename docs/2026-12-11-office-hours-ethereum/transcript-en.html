@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RealFi Office Hours #12 — Full transcript (English)</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap lang-en">
+
+<script>
+(function () {
+  var root = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t) root.dataset.theme = t;
+  } catch (e) {}
+  var lang = 'ja';
+  try {
+    lang = localStorage.getItem('lang') ||
+      ((navigator.language || 'ja').toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en');
+  } catch (e) {}
+  root.dataset.lang = lang;
+  root.lang = lang;
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('.theme-toggle, button.lang-toggle');
+    if (!el) return;
+    if (el.classList.contains('theme-toggle')) {
+      var cur = root.dataset.theme ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var next = cur === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    } else {
+      var nl = root.dataset.lang === 'en' ? 'ja' : 'en';
+      root.dataset.lang = nl;
+      root.lang = nl;
+      try { localStorage.setItem('lang', nl); } catch (e) {}
+    }
+  });
+})();
+</script>
+
+<div class="page-tools">
+  <a class="lang-toggle" href="./transcript-ja.html" aria-label="日本語訳を読む" title="日本語訳を読む">日本語</a>
+  <button class="theme-toggle" type="button" aria-label="Toggle colour scheme" title="Toggle colour scheme">
+    <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>
+    </svg>
+    <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+    </svg>
+  </button>
+</div>
+
+<p class="eyebrow">RealFi Office Hours #12</p>
+<h1>Full transcript (English original)</h1>
+<p class="meta">
+  <span>2026-12-11</span>
+  <span>Discord</span>
+  <span>Ethereum &amp; Partnerships</span>
+</p>
+
+<div class="note">
+<p><strong>About this page.</strong> The two people who spoke — <code>Ben</code>, the host, and <code>Seny</code>, who leads go-to-market and partnerships — <strong>are named</strong>. The guest’s name follows the spelling on the official announcement rather than how it was heard. Audience members greeted at the start and people who asked questions in the chat appear as <code>Participant A–I</code> in order of appearance; colleagues mentioned by name appear by role (the CEO, two members of the investment team, two colleagues).</p>
+<p>The source has <strong>neither speaker labels nor timestamps</strong>. Its paragraphs are separated by blank lines, but those are not speaker breaks — the speaker sometimes changes mid-paragraph. <strong>Speakers are assigned from context</strong>, and short exchanges where the attribution is less certain are marked <em>(inferred)</em>.</p>
+<p>Proper nouns were checked by the requester; one remaining mis-hearing (“earn programs”) was corrected here. Apart from that and the anonymisation, the wording is unchanged. There was no screen share.</p>
+</div>
+
+<!--content-->
+
+<div class="sec">Opening</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>Everybody, welcome back to RealFi Office Hours. It's been a minute. Seny should be coming up to the stage any minute. Hope you've all had a good year. Hope 2026 has been treating you well.</p>
+  <p>Let's see if we can get Seny up. Do you know what Discord should implement is you should be able to drag and drop people onto the speakers. That'd be a great fix.</p>
+  <p>Seny, if you got your window open, you should be able to see either request to speak, or you should be able to see me inviting you to speak. Welcome everyone that's just joining.</p>
+  <p>Coming soon is 2027. Hope you've had a good year. Hopefully we'll get another one if Anthropic and OpenAI haven't kiboshed us all, eh? You can't see it, Seny? Okay.</p>
+  <p>In the top right, you might see like a hand icon, and there'll be a chat box there as well, guys. You can ask us questions while we're running this.</p>
+  <p>But if you can't see that, Seny, then in the bottom of your screen, you've got some options there. I think you'll have an option to request to speak. Unless Discord has updated its UX.</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>There's going to be lots to talk about. Everybody knows that we're on Ethereum now, which is fantastic.</p>
+  <p>Oh, Seny's got to confirm he's an adult, guys, so we'll just wait for Seny to KYC, AML, whatever that might be.</p>
+  <p>So while we're waiting, yeah, if anybody wants to tweet out or retweet, I think I posted something earlier, you can always amplify that, get some more people in here. It's a super exciting time.</p>
+  <p>I think it's been about 24 hours that we've been live on Ethereum. Here's the tweet if anybody wants to. Feel free to send your own. I'll just keep up.</p>
+  <p>I need to do some practice on warming the room up, don't I? It's difficult when it's just you.</p>
+  <p>But yeah, if you have questions as we're going through, me and Seny will be talking, but we'll have the chat window open, so we will answer any questions either as they come in or at a sensible point.</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>I see [Participant A]. Hello, [Participant A]. Hi, [Participant B]. See you guys there. [Participant C], [Participant D], see you. [Participant E], [Participant E], you here? Welcome to the chat. Okay, Seny's coming up. Excellent. Hello, hello, [Participant F].</p>
+  <p>Hello, [Participant G]. Hello, [Participant H]. I'm inviting you to speak, Seny, and I'm also aggressively accepting you.</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny <em>(inferred)</em></div>
+  <div class="turn-body"><p>Hey, hey, everybody. Welcome back. Hi, everybody.</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben <em>(inferred)</em></div>
+  <div class="turn-body"><p>Welcome back, Seny.</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>Thank you.</p>
+  <p>I had to do like a face scan to- ... yeah, verify my age, which I've never seen on Discord before. But, happy to be joining you. Thank you.</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>Well, welcome to another RealFi Office Hours.</p>
+  <p>It has been a minute, so, my bad for not getting more to happen, but the team's been really busy.</p>
+  <p>So Seny, I know everybody here probably knows you, but for those that don't, can you give us an introduction? Tell us who you are, what role you play in RealFi?</p></div>
+</div>
+
+<div class="sec">Introductions: go-to-market and partnerships</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>Yeah, for sure.</p>
+  <p>Yeah, thanks for having me. Thanks for organizing this. So yeah, I lead go-to-market and partnerships at RealFi.</p>
+  <p>Essentially, yeah, the way I see it is, kind of getting USDrf into new places where people can use our stablecoin productively.</p>
+  <p>And in practice, day-to-day and week-to-week and month-to-month, in practice, this covers a lot of sort of integrations with lending markets, exchanges, liquidity partners, wallets, and having a lot of institutional investor conversations as well, to bring in capital into the protocol.</p>
+  <p>So yeah, I've spent a lot of time over the last few months on getting everything lined up for first Cardano launch a few months ago, now Ethereum as of yesterday.</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>And yeah, for those that sort of don't know me, my background is, yeah, I spent like the first half of my career in TradFi at big banks like UBS and Morgan Stanley, working on equity capital markets.</p>
+  <p>So things like IPOs and capital raises. And I've been in the crypto space since about 2022. So yeah, basically kind of joined around the top of the market and the very top of the market.</p>
+  <p>It has been a bit of a bumpy ride since then, I guess.</p>
+  <p>But, yeah, worked at a few different ecosystems, and some time at places like R3, Barb, Lisk, so some layer two chains, and some time in market making at QRock as well.</p>
+  <p>And yeah, I joined RealFi about, what was it, like nine months ago now? And yeah, it's definitely flown very quickly.</p></div>
+</div>
+
+<div class="sec">How to pitch RealFi</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>Great. So yeah.</p>
+  <p>Give me the-- Just for fun and because I'm curious, you've been here nine months, so you're going to be really good at this now. Give us the pitch that you would explain what RealFi was.</p>
+  <p>So, you go in, you're talking to a new partner or somebody you want to work with. How do you explain RealFi? Because we might be able to learn something from you, certainly.</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>Sure.</p>
+  <p>No, I mean, it's fairly easy. RealFi is a yield-bearing stablecoin backed by a portfolio of real-world assets. So yeah, we have a two-token design for our stablecoin.</p>
+  <p>We have USDrf as the one-to-one US dollar-pegged liquid stablecoin, and then you can stake that to get access to our yield-bearing portfolio.</p>
+  <p>And that is comprised of a lot of liquid instruments like T-bills, money market funds, AAA-rated CLO ETFs, and the like.</p>
+  <p>And then the juice comes from our sort of private credit portfolio, which is actually how the company started, right? So that's what the team has been doing for the last sort of four or so years.</p>
+  <p>They're very experienced in this.</p>
+  <p>For anyone who's been in our investment team office hours, [two members of the investment team], who have been-- [one of them] has been doing this for over a decade, specifically emerging market private credit, right?</p>
+  <p>So that's where some of our extra sort of yield comes from, right? And as you know, we're targeting a return of around 8 to 10% APY on our sUSDrf product.</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>Which is insane.</p>
+  <p>And this is also from other office hours we've had. I like this idea that it could be resilient to crypto cycles because what it's backed by is private credit. Is that right?</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>Indeed.</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>Cool.</p></div>
+</div>
+
+<div class="sec">Why Cardano first, and why Ethereum now</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>So, some of us in the community, in RealFi's community, we've got our roots in Cardano, but RealFi's on Ethereum now, right?</p>
+  <p>So, what does that change for RealFi and the people that have been active so far? What can they do on Ethereum as well?</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>Sorry, apologies if I keep muting.</p>
+  <p>I've got a bit of a cough that I've been trying to shake ever since some of these conferences in the last month or so. Yeah, sorry. So yeah, obviously RealFi launched on Cardano first, right?</p>
+  <p>There's several reasons for that. Obviously, a lot of the founding team, [the CEO], has spent a lot of time in the Cardano ecosystem. Some of our sort of support and backing comes from the ecosystem.</p>
+  <p>But also, because there's like a big opportunity on Cardano as well, right? There's billions of dollars of staked ADA out there, but there hasn't really been somewhere to earn a dollar yield, right?</p>
+  <p>So, we thought there's a gap to fill there, and there's very good partners who are up for building together with us.</p>
+  <p>And so Cardano has been like a great place for us to prove that there's a live product, it works.</p>
+  <p>We've got some fantastic integrations in the Cardano ecosystem and some real users, right, before taking it anywhere else. So now I guess the question is, why Ethereum? Why now?</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>And it's pretty simple, yeah. Like, we launched on Ethereum yesterday because that's where the deepest liquidity is, right? There's 130 billion dollars worth of stablecoins already on Ethereum.</p>
+  <p>Just under half of all stablecoins essentially live on Ethereum.</p>
+  <p>Most of DeFi's lending markets, curators that come on top of those lending markets, institutional DeFi investors, aggregators that aggregate liquidity, they're all sort of operating mainly on Ethereum, right?</p>
+  <p>It's still by far the biggest DeFi chain by TVL. It's also where people compare yield-bearing dollars, right?</p>
+  <p>So if you're not on there, you're not really in the conversation when people are choosing their sort of DeFi investment opportunities.</p>
+  <p>And yeah, we felt that now is a good time to launch on Ethereum because the tech, it took a while, but our engineering team has done a phenomenal job on getting our tech in place.</p>
+  <p>It took a lot of work on audits, getting the oracles set up, working with partners like AlphaGrowth on making sure that when we launch on day one, there's things to do.</p>
+  <p>So, they've been helping us out with the curated vault strategy on Euler, which is a big lending protocol on Ethereum.</p>
+  <p>And yeah, setting aside some incentives and rewards to make sure that the market can really flourish around this, right?</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>And as I mentioned, I spent a long time in TradFi doing equity capital markets, right?</p>
+  <p>And for me, I think of it as something like, even if you're a European company, you typically want your home listing when you do an IPO together with, everyone wants like a New York listing as well, right?</p>
+  <p>Not because of the prestige or anything, but because that's where the deepest investor base is, is where you get the deepest research coverage, right? Like the most amounts of trading.</p>
+  <p>And so, yeah, essentially, going to where the deepest capital pools are is what gets you the biggest opportunities, and that's kind of how we've been looking at it.</p></div>
+</div>
+
+<div class="sec">What you can do on Ethereum now</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>So, when I was playing around with RealFi, I was doing some sort of looping demos and stuff on Liqwid Finance on the Cardano side.</p>
+  <p>If we want to get our hands on it or try it out on Ethereum, where would I want to go? Are there some third party, we're not endorsing them perhaps, but places that I would go and try it out?</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>Yeah, for sure. Yeah, so definitely the looping video that I think you did for Cardano on Liqwid, right? Is something that is a strategy that's very prevalent on Ethereum, right?</p>
+  <p>And that's definitely something that we're now working with AlphaGrowth on setting up on Euler. Some people pronounce it Euler, some people pronounce it Euler. It's E-U-L-E-R.</p>
+  <p>It's a bit confusing on exactly how to pronounce it. I'm pretty sure it's Euler. But yeah, essentially, there's several things that people can do with our stablecoin now, right?</p>
+  <p>And that we spend a lot of time on making sure works from day one.</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>So, there's three different types of users. If you're a holder, you can swap USDC into USDrf on Uniswap.</p>
+  <p>We have liquidity pools that are live on Uniswap. You can stake USDrf to get sUSDrf and hold it and earn the yield. That's the most simple thing you can do.</p>
+  <p>So what you could do on Cardano before, you can now do on Ethereum in a native EVM experience using your MetaMask wallet or Rabby wallet, whatever your EVM tooling of choice is.</p>
+  <p>If you're a liquidity provider, you can put USDrf and USDC into those same Uniswap pools and earn trading fees, plus rewards that we've loaded up yesterday through Merkl.</p>
+  <p>Merkl is a big sort of incentives and rewards platform where a lot of chains and protocols load up their incentive campaigns through there.</p>
+  <p>So if you go on Merkl right now, you'll see there's five different campaigns that we're running for two weeks to incentivize people to put liquidity, so put USDrf and USDC liquidity into the Uniswap pools.</p>
+  <p>You can also supply USDC to the Euler vaults that are being curated by AlphaGrowth, and then in that way, you can earn interest on your USDC from people borrowing against sUSDrf.</p>
+  <p>So yeah, there's quite a few different strategies, right, revolving around Uniswap and Euler primarily, with all of these, with extra additional rewards live through Merkl as well at the moment, where you can essentially earn additional yield, right?</p>
+  <p>Like right now, if you go on Merkl, you'll see there's multi-100% APYs, because we're getting people to do these things, right? So yeah, exciting times.</p>
+  <p>Would definitely encourage people to check out some of these things, some of these strategies will be together with AlphaGrowth, who are sort of managing these campaigns, will be on a sort of biweekly basis, loading up different strategies.</p>
+  <p>And right now, for example, we're distributing, I think it's around 20,000 dollars over the next two weeks on these different strategies that we're encouraging people to participate in.</p></div>
+</div>
+
+<div class="sec">Who AlphaGrowth are</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>And just for the benefit of anyone that doesn't know, who's AlphaGrowth? What's the relationship there?</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>Yeah, for sure.</p>
+  <p>So, I mean, AlphaGrowth have been doing a lot of work in the Cardano ecosystem. They have started this Cardano PRIME program, right, which is all about growing DeFi on Cardano.</p>
+  <p>It's a very large, I can't remember, I think it's something like 120 million ADA that they have to distribute, firstly via grants to build out infrastructure that is missing on Cardano DeFi at the moment.</p>
+  <p>So they're sort of encouraging protocols to build new things.</p>
+  <p>Like, for example, Cardano doesn't really have something similar to Pendle, which is like a yield trading protocol that is very prevalent on Ethereum.</p>
+  <p>So they're encouraging teams to be applying for building out things on Cardano, and then they will also be distributing rewards and incentives next year as well, to really kickstart DeFi on Cardano once that's in place.</p>
+  <p>Yeah, AlphaGrowth come from, they actually come from the Ethereum ecosystem.</p>
+  <p>And so when we started working with them on the Cardano side of things, we realized they would be a great help for us in growing TVL on Ethereum as well.</p>
+  <p>And obviously, our team comes from more of the Cardano ecosystem, and we were definitely leaning on them and their DeFi expertise, and they've helped us tremendously on setting up these strategies and setting up the Euler vault.</p>
+  <p>They're also curating it, right? So these guys have been in and around sort of every DeFi protocol in Ethereum, and they basically, they can run Euler like a credit desk essentially, right?</p>
+  <p>They decide what can be borrowed, they set the limits, they set the caps, adjust all of the different parameters as markets move in real time, right?</p>
+  <p>They help us design this incentive program that I've been talking about. So the vault actually works and the DeFi strategies actually work.</p>
+  <p>And why that's important to retail or a holder of our stablecoin is because there's an independent professional organization out there whose job it is to essentially stop any bad things happening and markets not operating how they should be operating, making sure that there's no blowups, and basically making sure that it's not us marking our own homework, right?</p>
+  <p>And so- Yeah ... together with them, we are designing these DeFi strategies in a more responsible way, essentially.</p></div>
+</div>
+
+<div class="sec">Three tests for a partner</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>So, not that I'm trying to mark your homework here, Seny, but walk me back a little bit to partnerships. How do you decide who you would partner with or who's worth partnering with?</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>Yeah.</p>
+  <p>I guess it's a pretty broad question. I think for me, in my job, there's three main things that I would look for in a partnership. One is liquidity.</p>
+  <p>Liquidity is key for stablecoins especially, right? You need to have partners that help you get in and out in size with low slippage.</p>
+  <p>So that's obviously partnering with decentralized exchanges, like SundaeSwap has been a tremendous partner on the Cardano side of things.</p>
+  <p>Now we have pools on Uniswap, but it's also about working with market makers, making sure that they're able to manage these pools in the most capital-efficient way as well.</p>
+  <p>And designing liquidity around making sure that it's capital efficient. You kind of rely on these market-making partners, right? So that's one angle. Then, obviously, as I mentioned, utility, right?</p>
+  <p>So partnering with protocols that unlock people to be able to do something with the stablecoin, right?</p>
+  <p>So, again, whether it's like lending markets and vaults, as I mentioned, Euler and AlphaGrowth and Liqwid, again, from the Cardano ecosystem. Strike Finance, right?</p>
+  <p>Like, Strike Finance has been a really popular partnership from the Cardano ecosystem as well, right? Like, when sUSDrf became a base asset in their perps, like, trading vaults, right?</p>
+  <p>Like, that was a very popular product, and you could earn some really attractive yields there. Obviously, like wallets, infrastructure providers, like, as I mentioned, like Oracles as well, right?</p>
+  <p>So there's also like a trust and credibility angle. So Oracles that make sure that the price of your assets are able to be read on-chain properly. We have attestation and audit providers.</p>
+  <p>We work with companies like sort of HT Digital or like NAV Fund Services that do a lot of work on actually making sure that people can trust what's backing the stablecoin, that our assets are what we say they are, so that that can be verified on-chain, right?</p>
+  <p>Security, audit providers, like those kind of partners as well. So it's like liquidity, utility, trust, and credibility.</p>
+  <p>Anyone who can help us provide that, for me, is an interesting partnership, right? And not just like a logo swap. So yeah.</p></div>
+</div>
+
+<div class="sec">Institutions and TVL</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>So in terms of like TVL or liquidity, are there bigger institutions coming?</p>
+  <p>Like, can you give us a sneak peek, or what should we be looking forward to in 2027?</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny <em>(inferred)</em></div>
+  <div class="turn-body"><p>Yeah, I mean, I can cover off-</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben <em>(inferred)</em></div>
+  <div class="turn-body"><p>Sorry, Seny.</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>Yeah, institutions for sure.</p>
+  <p>Obviously, in my role, obviously, TVL is a North Star metric, right? Like, protocols obviously get, I would say, somewhat unfortunately judged by how much TVL they have.</p>
+  <p>Everybody goes on DefiLlama and then looks at sort of the rankings of who has the most amounts of TVL, if you're a chain or a protocol, whatever.</p>
+  <p>But yeah, obviously, like institutional money, it doesn't go in on day one. It waits for the institutional rails to be in place.</p>
+  <p>People need this sort of institutional-grade standard around the protocol. And a lot of institutions told us that they're not familiar with Cardano, and they're much more familiar with Ethereum.</p>
+  <p>They wanted us to launch on Ethereum. They wanted us to have robust audits in place. Again, have third parties like AlphaGrowth who would be curating vaults, right?</p>
+  <p>People who can manage the risks around these assets.</p>
+  <p>So obviously, now that's done, we've been in quite lengthy diligence processes with a number of institutional allocators, so some liquid funds that provide liquidity into DeFi protocols specifically, market-making and trading firms.</p>
+  <p>Yeah, we've been talking to them for months and months. You know, watch this space. We're definitely going to be... We've got some commitments to grow TVL in the coming month and months.</p>
+  <p>It's important to us because it's also committed money that stays put. Obviously, retail money and inflows and outflows are unpredictable by nature.</p>
+  <p>So having those commitments that stay in place for months at a time is something that's very important to us.</p>
+  <p>Also given the investments that we make oftentimes are private credit opportunities that have longer durations, right?</p>
+  <p>So where we'd be lending in the real world for whatever it is, six to 12-month periods, obviously, this institutional longer-term capital helps us put money to work more predictably into these types of opportunities, right?</p>
+  <p>And that's kind of why a lot of my focus is in getting after these bigger institutional tickets, right?</p>
+  <p>And obviously, they help us in all of this months-long due diligence processes are obviously benefiting everybody else as well, right?</p>
+  <p>Because these guys are stress testing the reserves, our custody and redemption setups. Given everything that's happening in DeFi- Yeah ... over the last few months, people expect the highest standards.</p>
+  <p>And so, it's also a good credibility signal to be getting these institutional tickets in, right? Because they do the deep work, they help us make the protocol better.</p>
+  <p>And yeah, all I can say is watch this space. I think in the next few months, we're going to be landing some good TVL tickets as well.</p></div>
+</div>
+
+<div class="sec">Keeping the money after the rewards stop</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>Okay.</p>
+  <p>So, we won't name names, but let's say we do get some bigger money in or institutions and liquidity. Have you any thoughts on how we avoid TVL then leaving?</p>
+  <p>Because it's that idea of circulation, you know? If it comes, then it goes, maybe that's our big chance, you know? So, what are your thoughts about avoiding TVL leaving when the rewards stop?</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>Yeah, for sure. Yeah, obviously, the trap is paying people to just park money, right? And then they leave the day the extra juicy rewards stop, right?</p>
+  <p>So, I think it's obviously about paying for the specific pieces that make the markets work, right? So- Mm-hmm ...</p>
+  <p>if I go back a little bit to some of these Merkl campaigns and strategies that we're running now, right? Those incentivized campaigns.</p>
+  <p>Like right now, the biggest share of the rewards is going to the USDrf/USDC pool on Uniswap, right?</p>
+  <p>Which is the front door, the backbone of this protocol working in a way, because it makes sure that anyone can get in and out easily.</p>
+  <p>There's ample liquidity, and there's also the sUSDrf/USDrf pool, so stakers have a quick way out as well without sitting through the cooldown if that's something that they need, right?</p>
+  <p>And then obviously, we're also incentivizing supplying USDC. USDC is obviously not our stablecoin, right?</p>
+  <p>It's not USDrf, but we're still incentivizing the supply of USDC on Euler because without it, there's nothing for borrowers to borrow against it, right? Mm-hmm.</p>
+  <p>So, it's thinking about how each piece that you're paying up for makes the next one work. The deep—deep liquidity pools make lenders more comfortable.</p>
+  <p>Then lenders coming in let people loop, and then looping brings volume and fees that keep the liquidity there after the rewards end, right?</p>
+  <p>So, all of these sort of pieces and campaigns, which are short, right?</p>
+  <p>So, as I mentioned, right now, we have these two-week-long campaigns for each strategy that we can adjust and sort of move the rewards to whatever is the thinnest piece or the one that doesn't work, right?</p>
+  <p>So, it's all about, yeah, thinking strategically through how all of these things fit together, like how everything shapes up together.</p>
+  <p>And yeah, that's kind of how we spend a lot of time thinking through this with AlphaGrowth and the team as well.</p></div>
+</div>
+
+<div class="sec">R-Points and RFG</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>We did a lot of kind of segueing here.</p>
+  <p>I'm jumping onto a different topic, just to forewarn you. But how do RPoints and the RFG token fit into this now that we're in the Ethereum era?</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>Yeah.</p>
+  <p>So right now, these rewards, right, we're actually paying in cash, in USDC. So obviously, there is no RFG at the moment.</p>
+  <p>So yeah, I guess for anyone who is new to RealFi, RFG is the governance token of the RealFi protocol, hence RealFi Governance, RFG. It's obviously not been issued yet, and then there is no RFG.</p>
+  <p>But it will be earned through RPoints, right, which is the loyalty point program for participation. There's RPoints for things like referrals, things like providing liquidity. ...</p>
+  <p>having sort of seasonal windows with different points campaigns on top of these other incentives that we're running, right?</p>
+  <p>And so yeah, people over different seasons will be able to earn points and there'll be a team-defined conversion rate, essentially before RFG. We don't have a timeline for RFG for now.</p>
+  <p>It's something that we're planning for next year, essentially. But yeah, so RPoints will be converting into RFG at some point in time. Mm-hmm.</p></div>
+</div>
+
+<div class="sec">Looping and its risks</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>And we mentioned looping, just so I feel like it's clear that wasn't financial advice, but there's liquidation risk with looping, right? Is that true? I think that's the case.</p>
+  <p>Can we talk about-</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>Yeah, no, happy to. Yeah, yeah. Yeah, yeah. Happy to talk about looping.</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben <em>(inferred)</em></div>
+  <div class="turn-body"><p>Otherwise, I might get my wrist slapped, yeah. Yeah.</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>So I guess, yeah, okay, what is looping and where does this Euler vault that I've been talking about fit in? Yes. So, I mean, essentially, like you...</p>
+  <p>So sUSDrf, which is our yield-bearing stablecoin, you can post that as collateral, borrow stablecoins against, so borrow, for example, USDC against that position, and turn it into more sUSDrf.</p>
+  <p>And you can repeat that several times, right?</p>
+  <p>Now, the gap between what sUSDrf yields, so like our 8 to 10% target, and what the borrowing against that costs, multiplied by how many times you do this loop, is what gives you higher yields, right?</p>
+  <p>So you're leveraging your position. You're able to amplify the yield on sUSDrf by doing this. So if you loop once or twice, you get more of this gap between the yield and the cost of borrow.</p>
+  <p>And yeah, essentially, that's how you amplify the yields, right? Obviously, now this is a more advanced strategy, so definitely, as you mentioned, there are obviously some risks there, right?</p>
+  <p>So you do have to be comfortable with some of the risks. And the risks are things like the borrowing rate going above the yield. That means that your position starts to cost you, right?</p>
+  <p>So if the borrow rates spike and you've still got this looping position on, then they can start to turn against you. The other risk is obviously you're using sUSDrf as collateral, right?</p>
+  <p>So if the price of that collateral moves below the liquidation trigger in Euler, right, then you will be liquidated. So you have to make sure that you...</p>
+  <p>Like obviously, the more leverage you take, the closer to the liquidation prices you get.</p>
+  <p>So you have to monitor your positions and make sure that you're in safe territory and you have ample room for any potential collateral price moves, essentially.</p>
+  <p>And yeah, obviously, you need liquidity around this to work, which is why we have set up these USDrf/USDC and sUSDrf/USDrf Uniswap pools as well, right?</p>
+  <p>So yeah, this is like where Euler fits in is if you need somewhere to borrow against sUSDrf safely, a curated vault means that a professional like AlphaGrowth sets how much you can borrow, the caps, how fast things get liquidated, a bit like risk management on a TradFi trading desk, right?</p>
+  <p>And it's also very important for how yield-bearing stablecoins have grown elsewhere, right?</p></div>
+</div>
+
+<div class="sec">How yield-bearing stablecoins grew</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>That's a great point, because I was thinking, I was listening to you about seeing this out in the wild, and that's so cool. We've been waiting for so long with it. But that's the key thing.</p>
+  <p>How do these grow? You were saying, like other stablecoins. How much of it is community-driven versus institutional? Do you have a sense of that?</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>Yeah, that's a great question. I mean, sorry.</p>
+  <p>I would say, for... There was a good analysis. I can't remember who it was done by.</p>
+  <p>I think there is a protocol called Arrakis, who published some research around sort of yield-bearing stables, some of the big ones like Ethena and Sky out there, Sky USDS, and looked at sort of, yeah, essentially how they grew, how some of these leverage looping strategies enabled the growth of these stablecoins.</p>
+  <p>Like obviously, Ethena is a great example of where they integrated with Pendle, which is like a fixed-rate yield trading protocol, right?</p>
+  <p>And as soon as they did that, people started looping the PT tokens on USDe, and that got accepted on Aave, and got accepted at very attractive LTVs as well.</p>
+  <p>And people were able to, yeah, like really pump TVL for Ethena on there. Which was interesting.</p>
+  <p>Yeah, I would say obviously, I think, yeah, Arrakis did this analysis and they looked at sort of like the position sizes.</p>
+  <p>And yeah, I think it's pretty clear that a lot of this comes from like institutional wallets, right?</p>
+  <p>So positions that hold sizable amounts and, yeah, I think for sort of trading shops and DeFi funds and liquid funds that obviously, their return expectations, their hurdle rates are typically quite high.</p>
+  <p>And so them being able to leverage returns like ours of like 8 to 10% into something that is, with these looping strategies gets closer to say, 14, 15 plus percent with a few of these loops is something that it becomes attractive for them to meet their internal fund hurdle rates.</p></div>
+</div>
+
+<div class="sec">Visibility: Token Terminal and DefiLlama</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>How much of this strategy for 2027... I'm kind of thinking about the analyst kind of data crunchers, quant guys, Dune, DefiLlama.</p>
+  <p>These aren't even maybe, I don't know, the preeminent ones, but how well are we going to be visible to these institutions? Like, how much of that is part of the partnerships play?</p>
+  <p>Things like APIs for analysts and for data so that these yields and numbers are actually visible in the right places.</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>Yeah, definitely. Look, I mean, so we're on Token Terminal, right?</p>
+  <p>We have like a partnership with Token Terminal, for example. Token Terminal is a big data provider to specifically like funds and institutions.</p>
+  <p>It's interesting, they have like changed their dashboard and their own internal layout to really actually be quite focused on yield specifically.</p>
+  <p>So they have like a yield dashboard, where if you go on the homepage now and click on yields, you'll see a USDrf in the top 10, hopefully. Last time I looked, it was in the top 10.</p>
+  <p>So, yeah, definitely, like these data partnerships are key.</p>
+  <p>Obviously working on making sure that now that we're on Ethereum, our data pipes are correctly reflected on platforms like DefiLlama as well, where a lot of people do their yield shopping on platforms like DefiLlama and compare yields across different stable coins.</p>
+  <p>And obviously you can filter by different TVLs and amounts and all that kind of stuff, right? So we've already got some of that in place.</p>
+  <p>And yeah, obviously, we're always on the lookout for more opportunities and there's a lot more other interesting things as we head into 2027 that we're working on, right?</p>
+  <p>Hopefully you'll be able to find USDrf in more places going into next year. Happy to talk more about that as well.</p></div>
+</div>
+
+<div class="sec">From the chat: other chains, and where RealFi can be used</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>So a couple of questions from the chat.</p>
+  <p>[Participant C] had asked, whether you got any thoughts or were thinking, is RealFi going to go beyond Cardano and EVM, or are we going to focus more on developing in Ethereum for the minute until we cast our eyes elsewhere?</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>Yeah, I mean, I think, yeah, it's definitely, to be honest, right now, obviously, like our engineering team has done already a remarkable job on building out on these two very different chains, right?</p>
+  <p>It's very different to be, like it's one thing building on Cardano and a pretty different thing to be building on Ethereum.</p>
+  <p>So the fact that we've shipped these two chains in what I think is fair to say is a pretty quick turnaround, and getting this all out this side of the year, I think has already been very impressive and has obviously taken up 100% of our mindshare.</p>
+  <p>As we go into next year, it's definitely, yeah, it's like, it's an ROI question, right?</p>
+  <p>Like if there's another chain that is particularly interested in ecosystem support and they're very focused on say, real world asset-backed projects and they're giving out potentially grants, or like incentive budgets to help grow on those chains, like it could be of interest for sure.</p>
+  <p>It's not something that we've explored too much at the moment, as I mentioned, just because, yeah, we've been laser focused on shipping Ethereum.</p>
+  <p>But, I think now that we're EVM compatible, that unlocks potential opportunities of...</p>
+  <p>Yeah, like once you're on EVM, it's pretty easy to go to, say, for example, like a layer two ecosystem or like another EVM aligned chain, like Arc or something there, right?</p>
+  <p>Like, so, if there's something that makes it worthwhile and it's worth the engineering effort, I don't see why not.</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>That's great. [Participant I] is asking about where people can access RealFi.</p>
+  <p>I don't know of any update we can give you on that, as I think that it's just down to... It's not in our remit, right, Seny? It'll be down to like the lawyers and [the CEO] to work out, right?</p>
+  <p>But I mean, RealFi is out in the wild, right? DeFi is in the wild. So, if you're on Ethereum or these protocols, a lot of those protocols are permissionless.</p>
+  <p>But I don't think that RealFi itself is going to have an update on that in the near future.</p></div>
+</div>
+
+<div class="sec">Looking ahead to 2027</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>This has been really interesting, Seny. Was there anything I didn't ask that I should have asked?</p>
+  <p>Is there something that you would want to talk about or cover here that maybe I hadn't thought of?</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny <em>(inferred)</em></div>
+  <div class="turn-body"><p>Yeah, I mean, look, I... Everyone's closing out for the year, right?</p>
+  <p>I think obviously everyone's looking ahead.</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>You're on the naughty or nice list, Seny.</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny <em>(inferred)</em></div>
+  <div class="turn-body"><p>Huh? Sorry.</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>Are you on the naughty or nice list? Are you getting coal, or I think you must be on the nice list.</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>I don't know. I need to ask [the CEO]. Yeah, everyone, we're basically looking ahead to next year, right? And I think I'm excited about next year.</p>
+  <p>We have a lot of opportunities and things that we're kicking on. More venues, hopefully, where people will be able to, folks who are sort of less DeFi-familiar will be able to find USDrf, hopefully.</p>
+  <p>Potential integrations with earn programs.</p>
+  <p>We're interested in, now that we're out there, now that we've set an anchor and a product that can grow from here, we're obviously interested in distributing it in as many places as possible, whether it's programs with exchanges, fintechs, wallets, whatever it is.</p>
+  <p>We're obviously wanting people to find out about us in as many places as possible next year. And yeah, essentially the ask of the community is, you're part of this journey with us.</p>
+  <p>Obviously try using RealFi on Ethereum now. Tell us how it's looking, if there's anything that's clunky or play around with the protocol and feel free to give us feedback.</p>
+  <p>And if you're on this call and you're building something where you think there's an opportunity to integrate with RealFi and use USDrf in your application, or if you think there's some kind of interesting sort of distribution angle, then yeah, come talk to me.</p>
+  <p>Always looking for new partnerships and sort of new win-win opportunities and new people to do interesting things with.</p></div>
+</div>
+
+<div class="sec">Closing</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>That's great. Thanks, Seny.</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny <em>(inferred)</em></div>
+  <div class="turn-body"><p>And I hope you're cooking up some decentralized adventures for next year.</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>Been working with [two colleagues] on the team, so we're still scoping that out.</p>
+  <p>But that's getting much closer to something that we could launch. But it's been really good. So Seny, thank you very much for coming along. Do we have any other questions in the chat?</p>
+  <p>If anybody's got a question for Seny now, it would be a great time. Or you could put your hand up if you want to come up and talk on the stage.</p>
+  <p>But if we don't get any questions, I will happily let Seny go and release him back into the wild. Thanks for all the great work you've done, Seny.</p>
+  <p>I know that you're one of the hardest working people on the team, so we all appreciate that too.</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>Appreciate it. Thanks for having me.</p>
+  <p>And yeah, thanks all for joining and yeah, I hope everyone has a great close for the year and hopefully the market picks up next year.</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben <em>(inferred)</em></div>
+  <div class="turn-body"><p>Yeah. Thanks everybody.</p>
+  <p>Appreciate it, and we'll see you all soon. Thank you.</p></div>
+</div>
+<!--/content-->
+
+<nav class="docnav">
+  <span class="docnav-label">The original English, unedited apart from the anonymisation and the corrected proper nouns noted above.</span>
+  <a href="./">Summary</a>
+  <a href="./transcript-ja.html">Full transcript (Japanese)</a>
+  <a href="./transcript-en.html" aria-current="page">Full transcript (English original)</a>
+  <a href="../">← All sessions</a>
+</nav>
+
+<footer>
+  <p>RealFi Office Hours archive</p>
+</footer>
+
+</div>
+</body>
+</html>

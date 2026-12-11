@@ -116,6 +116,17 @@ NAMES = {
         # 進行役が 1 か所だけ別の名前で呼んだ聞き取り（Liam に直した）
         "William",
     ],
+    # partial の回。**残してはいけない名前だけ**を書く。
+    # 発話した 2 名（進行役と GTM 責任者）の実名は残しているので、ここには書かない。
+    "2026-12-11-office-hours-ethereum": [
+        # 冒頭の挨拶とチャットで名前が挙がった聴衆（ハンドル名を含む）
+        "Shiodome", "Ryan", "Pegasus", "Louis", "Cipher", "Wangus", "Bleeter",
+        "Jinjo7", "Wangris",
+        # 社内で名前が挙がった人物（CEO、投資チームの 2 人、同僚 2 人）
+        "John", "David", "Harry", "Rob", "Patrick",
+        # 登壇者の名前の聞き取り違い（告知の綴りに直した）。残っていたら直し漏れ
+        "Sunny",
+    ],
     "2026-08-11-masumi-ai-forum": [
         # 話者・チャットで発言した参加者
         "Patrick", "Sharan", "Scott", "Kelly", "Sandro",

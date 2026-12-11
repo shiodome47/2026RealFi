@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RealFi Office Hours #12 — 日本語全文</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap lang-ja">
+
+<script>
+(function () {
+  var root = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t) root.dataset.theme = t;
+  } catch (e) {}
+  var lang = 'ja';
+  try {
+    lang = localStorage.getItem('lang') ||
+      ((navigator.language || 'ja').toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en');
+  } catch (e) {}
+  root.dataset.lang = lang;
+  root.lang = lang;
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('.theme-toggle, button.lang-toggle');
+    if (!el) return;
+    if (el.classList.contains('theme-toggle')) {
+      var cur = root.dataset.theme ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var next = cur === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    } else {
+      var nl = root.dataset.lang === 'en' ? 'ja' : 'en';
+      root.dataset.lang = nl;
+      root.lang = nl;
+      try { localStorage.setItem('lang', nl); } catch (e) {}
+    }
+  });
+})();
+</script>
+
+<div class="page-tools">
+  <a class="lang-toggle" href="./transcript-en.html" aria-label="Read the English original" title="Read the English original">EN</a>
+  <button class="theme-toggle" type="button" aria-label="配色を切り替える" title="配色を切り替える">
+    <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>
+    </svg>
+    <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+    </svg>
+  </button>
+</div>
+
+<p class="eyebrow">RealFi Office Hours #12</p>
+<h1>日本語全文</h1>
+<p class="meta">
+  <span>2026-12-11</span>
+  <span>Discord</span>
+  <span>Ethereum &amp; Partnerships</span>
+</p>
+
+<div class="note">
+<p><strong>このページについて。</strong>発話した 2 名（進行役の <code>Ben</code> と、go-to-market とパートナーシップを率いる <code>Seny</code>）は<strong>実名のまま</strong>です。登壇者の名前は、音声の聞こえ方ではなく公式の告知の綴りに合わせています。冒頭で呼びかけられた聴衆とチャットの質問者は <code>参加者A〜I</code>（登場順）、社内で名前が挙がった人物は役割（CEO、投資チームの 2 人、同僚 2 人）に置き換えています。</p>
+<p>原本には<strong>話者ラベルも時刻もありません</strong>。段落は空行で区切られていますが、それは話者の区切りではなく、1 段落の中で話者が入れ替わる箇所もあります。<strong>話者は文脈から割り当て</strong>、短い掛け合いで確度の低い箇所には <em>(推定)</em> を付けています。</p>
+<p>固有名詞は依頼者が確認したテキストで、残っていた 1 か所（「earn プログラム」）だけこちらで直しました。それ以外の文言は語られたとおりです。画面共有はありませんでした。</p>
+</div>
+
+<!--content-->
+
+<div class="sec">冒頭</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>皆さん、RealFi Office Hours にようこそ。しばらくぶりだね。Seny がもうすぐステージに上がってくるはず。良い一年だったならいいな。2026 年が皆さんにとって良い年でありますように。</p>
+  <p>Seny を上げられるか見てみよう。Discord に実装してほしいのは、人をスピーカーにドラッグ＆ドロップできる機能だね。あったら最高なのに。</p>
+  <p>Seny、ウィンドウを開いていれば、「発言をリクエスト」か、私からの「発言に招待」が見えるはず。今入ってきた皆さん、ようこそ。</p>
+  <p>もうすぐ 2027 年。良い一年だったならいいな。Anthropic と OpenAI に全員やられていなければ、もう 1 年あるだろうね。見えない、Seny？ OK。</p>
+  <p>右上に手のアイコンのようなものがあって、チャットボックスもある。進めながら質問してほしい。</p>
+  <p>それが見えなければ、Seny、画面の下にいくつか選択肢があるはず。「発言をリクエスト」があると思う。Discord が UX を変えていなければね。</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>話すことはたくさんある。皆知っているとおり、私たちはもう Ethereum にいる。素晴らしいことだ。</p>
+  <p>ああ、Seny は大人だと確認しないといけないらしい。Seny の KYC だか AML だかを待とう。</p>
+  <p>待っているあいだに、ツイートやリツイートをしたい人がいれば——さっき何か投稿したと思う——拡散してもらえると、もっと人が来る。本当にわくわくする時期だ。</p>
+  <p>Ethereum で稼働して 24 時間くらいだと思う。ツイートはこれ。自分で投稿してくれてもいい。私は続ける。</p>
+  <p>場を温める練習をしないといけないね。一人だと難しい。</p>
+  <p>進めながら質問があれば——私と Seny が話すけれど、チャットの窓は開いておくので、来た順か、きりのいいところで答える。</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>参加者A が見える。こんにちは、参加者A。参加者B、どうも。参加者C、参加者D、どうも。参加者E、いる？ チャットへようこそ。よし、Seny が上がってくる。いいね。こんにちは、参加者F。</p>
+  <p>こんにちは、参加者G。こんにちは、参加者H。Seny を発言に招待していて、ついでに強引に承認もしている。</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny <em>(推定)</em></div>
+  <div class="turn-body"><p>やあ、皆さん。おかえりなさい。こんにちは。</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben <em>(推定)</em></div>
+  <div class="turn-body"><p>おかえり、Seny。</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>ありがとう。</p>
+  <p>年齢確認のために顔のスキャンをしないといけなくて。Discord でそんなのは初めて見ました。でも、参加できてうれしいです。ありがとう。</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>では、改めて RealFi Office Hours へようこそ。</p>
+  <p>しばらく間が空いてしまった。もっと開けなかったのは私のせいだけど、チームはとても忙しかった。</p>
+  <p>Seny、ここにいる皆はたぶんあなたを知っているけれど、知らない人のために自己紹介してもらえる？ 誰で、RealFi でどんな役割を担っているか。</p></div>
+</div>
+
+<div class="sec">自己紹介 — go-to-market とパートナーシップ</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>ええ、もちろん。</p>
+  <p>呼んでくれてありがとう。企画してくれてありがとう。私は RealFi で go-to-market とパートナーシップを率いています。</p>
+  <p>私の捉え方では、USDrf を、人々が私たちのステーブルコインを生産的に使える新しい場所に届けること、です。</p>
+  <p>実際の日々、週ごと、月ごとの仕事でいうと、レンディング市場、取引所、流動性のパートナー、ウォレットとの統合をたくさん進めることと、プロトコルに資本を呼び込むために機関投資家とたくさん話すことです。</p>
+  <p>この数か月は、数か月前の最初の Cardano のローンチ、そして昨日の Ethereum のローンチに向けて、すべてを整えることに多くの時間を使ってきました。</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>私を知らない方のために経歴を言うと、キャリアの前半は TradFi で、UBS や Morgan Stanley のような大手銀行でエクイティ・キャピタル・マーケッツの仕事をしていました。</p>
+  <p>IPO や資金調達のようなものです。暗号資産の世界には 2022 年ごろから。つまり、相場のてっぺん、まさに天井のあたりで入ったわけです。</p>
+  <p>それ以来、なかなか波乱の道のりでした。</p>
+  <p>いくつかのエコシステムで働き、R3、Barb、Lisk といったところ——いくつかのレイヤー 2 チェーン——にいて、QRock でマーケットメイクもしていました。</p>
+  <p>RealFi に加わったのは、ええと、9 か月ほど前です。本当にあっという間でした。</p></div>
+</div>
+
+<div class="sec">RealFi をどう説明するか</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>いいね。</p>
+  <p>面白半分で、それに気になるから聞くけど——9 か月いるなら、もうかなり上手になっているはず。RealFi を説明するときのピッチを聞かせて。</p>
+  <p>新しいパートナーや、一緒に仕事をしたい相手と話すとき、RealFi をどう説明する？ 私たちも学べることがあるはずだから。</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>はい。</p>
+  <p>簡単です。RealFi は、実世界の資産のポートフォリオに裏付けられた、利回りの付くステーブルコインです。ステーブルコインは 2 つのトークンの設計になっています。</p>
+  <p>USDrf は 1 ドルに 1 対 1 でペッグされた流動的なステーブルコインで、それをステークすると、利回りの付くポートフォリオにアクセスできます。</p>
+  <p>そのポートフォリオは、T-bill、マネー・マーケット・ファンド、AAA 格付けの CLO ETF といった流動性の高い商品がたくさん入っています。</p>
+  <p>そして「うまみ」は、プライベートクレジットのポートフォリオから来ます。実はそれが会社の始まりです。チームはこの 4 年ほど、それをやってきました。</p>
+  <p>とても経験があります。</p>
+  <p>投資チームの Office Hours を聞いた方なら——投資チームの 2 人のうち 1 人は、10 年以上これを、とくに新興国のプライベートクレジットをやってきています。</p>
+  <p>私たちの上乗せの利回りの一部はそこから来ます。ご存じのとおり、sUSDrf の商品では年率（APY）8〜10% 前後のリターンを目標にしています。</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>すごいね。</p>
+  <p>これは他の Office Hours でも出た話だけど、裏付けがプライベートクレジットだから、暗号資産の相場の波に強いかもしれない、という考え方が好きなんだ。そういうこと？</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>そのとおりです。</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>いいね。</p></div>
+</div>
+
+<div class="sec">なぜ Cardano から始め、なぜ今 Ethereum なのか</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>コミュニティの中、RealFi のコミュニティの中には、Cardano にルーツを持つ人もいる。でも RealFi は今、Ethereum にいる。</p>
+  <p>それは RealFi にとって、そしてこれまで活動してきた人たちにとって、何を変えるの？ Ethereum でも何ができる？</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>ミュートを繰り返してすみません。</p>
+  <p>このひと月ほどのカンファレンス以来、咳が抜けなくて。すみません。さて、RealFi はまず Cardano でローンチしました。</p>
+  <p>理由はいくつかあります。創業チームの多く——CEO——は Cardano のエコシステムで長く過ごしてきました。支援や後押しの一部も、このエコシステムから来ています。</p>
+  <p>でも、Cardano には大きな機会もあるからです。ステークされている ADA が何十億ドル分もあるのに、ドルの利回りを得られる場所がなかった。</p>
+  <p>そこに埋めるべき隙間があると考えましたし、一緒に作ってくれるとても良いパートナーもいました。</p>
+  <p>Cardano は、実際に動くプロダクトがあり、機能することを証明するのにとても良い場所でした。</p>
+  <p>ほかに持っていく前に、Cardano のエコシステムで素晴らしい統合と、本物のユーザーを得られました。では、なぜ Ethereum なのか。なぜ今なのか。</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>答えは単純です。昨日 Ethereum でローンチしたのは、そこに最も厚い流動性があるからです。Ethereum にはすでに 1,300 億ドル分のステーブルコインがあります。</p>
+  <p>すべてのステーブルコインの半分弱が、事実上 Ethereum にある。</p>
+  <p>DeFi のレンディング市場の大半、その上で運用するキュレーター、機関の DeFi 投資家、流動性を集めるアグリゲーター——どれも主に Ethereum で動いています。</p>
+  <p>TVL では今も圧倒的に最大の DeFi チェーンです。利回りの付くドルを人々が比べる場所でもある。</p>
+  <p>だから、そこにいなければ、人々が DeFi の投資先を選ぶときの会話に入れないんです。</p>
+  <p>今が Ethereum に乗る良い時期だと考えたのは、技術が整ったからです。時間はかかりましたが、エンジニアリングチームが本当に素晴らしい仕事をしました。</p>
+  <p>監査、オラクルの設定、AlphaGrowth のようなパートナーと、初日からやることがあるように準備すること。多くの作業がありました。</p>
+  <p>彼らは、Ethereum の大きなレンディング・プロトコルである Euler で、キュレートされたボールトの戦略を手伝ってくれています。</p>
+  <p>それから、市場がしっかり育つように、インセンティブと報酬も用意しました。</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>さっき言ったように、私は TradFi で長くエクイティ・キャピタル・マーケッツをやっていました。</p>
+  <p>私の見方では、たとえばヨーロッパの会社でも、IPO をするときは地元の上場に加えて、ニューヨークにも上場したいものです。</p>
+  <p>格のためではなく、そこに最も厚い投資家の層があり、最も厚いリサーチのカバレッジがあり、最も多くの売買があるからです。</p>
+  <p>つまり、最も厚い資本の池に行くことが、最も大きな機会につながる。私たちはそう見ています。</p></div>
+</div>
+
+<div class="sec">Ethereum でいま何ができるか</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>私が RealFi をいじっていたとき、Cardano 側の Liqwid Finance でループのデモなんかをやっていた。</p>
+  <p>Ethereum で触ってみたい、試してみたいなら、どこに行けばいい？ 推奨するわけではないかもしれないけれど、試しに行けるサードパーティの場所はある？</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>ええ、もちろん。Cardano の Liqwid で撮ってくれたループの動画——あれは Ethereum ではとてもよく使われている戦略です。</p>
+  <p>それをまさに今、AlphaGrowth と一緒に Euler で組んでいるところです。「オイラー」と読む人も「ユーラー」と読む人もいます。綴りは E-U-L-E-R。</p>
+  <p>読み方はちょっとややこしいですが、「オイラー」だと思います。ともかく、私たちのステーブルコインで今できることがいくつかあります。</p>
+  <p>初日から確実に動くように、多くの時間をかけてきたことです。</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>ユーザーは 3 種類です。保有者なら、Uniswap で USDC を USDrf にスワップできます。</p>
+  <p>Uniswap では流動性プールが稼働しています。USDrf をステークして sUSDrf を受け取り、持って利回りを得られる。これがいちばん簡単なことです。</p>
+  <p>これまで Cardano でできたことが、今は Ethereum でも、MetaMask や Rabby といった好きな EVM のツールを使ったネイティブな体験でできます。</p>
+  <p>流動性の提供者なら、USDrf と USDC を同じ Uniswap のプールに入れて、取引手数料に加えて、昨日 Merkl を通じて積んだ報酬を得られます。</p>
+  <p>Merkl は大きなインセンティブと報酬のプラットフォームで、多くのチェーンやプロトコルがそこにインセンティブのキャンペーンを載せています。</p>
+  <p>今 Merkl に行くと、私たちが 2 週間走らせている 5 つのキャンペーンが見えます。USDrf と USDC の流動性を Uniswap のプールに入れてもらうためのものです。</p>
+  <p>AlphaGrowth がキュレートしている Euler のボールトに USDC を供給することもできます。そうすると、sUSDrf を担保に借りる人から、USDC の利息を得られます。</p>
+  <p>つまり、主に Uniswap と Euler を中心に、いくつかの戦略があり、そのすべてに今は Merkl の追加の報酬が付いていて、上乗せの利回りを得られます。</p>
+  <p>今 Merkl に行けば、数百 % の APY が見えます。こうしたことをやってもらうためです。わくわくする時期です。</p>
+  <p>ぜひ見てみてください。こうした戦略は、キャンペーンを運用している AlphaGrowth と一緒に、2 週間ごとにいろいろな戦略を積んでいきます。</p>
+  <p>今は、たとえば、この 2 週間で 2 万ドルほどを、参加してほしいいくつかの戦略に配っていると思います。</p></div>
+</div>
+
+<div class="sec">AlphaGrowth とは</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>知らない人のために。AlphaGrowth とは誰？ どういう関係なの？</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>ええ、もちろん。</p>
+  <p>AlphaGrowth は Cardano のエコシステムでたくさんの仕事をしてきました。Cardano PRIME というプログラムを始めていて、これは Cardano の DeFi を育てるためのものです。</p>
+  <p>とても大きなもので——正確には覚えていませんが——たしか 1 億 2,000 万 ADA ほどを配ることになっています。まずは助成金として、今の Cardano の DeFi に欠けているインフラを作るために。</p>
+  <p>つまり、プロトコルに新しいものを作るよう促しているわけです。</p>
+  <p>たとえば、Cardano には Pendle に似たものがまだありません。Pendle は利回りを取引するプロトコルで、Ethereum ではとてもよく使われています。</p>
+  <p>だから彼らは、Cardano で何かを作るようチームに応募を促していて、それができたら来年は報酬やインセンティブも配って、Cardano の DeFi を本格的に始動させるつもりです。</p>
+  <p>AlphaGrowth は、実は Ethereum のエコシステムの出身です。</p>
+  <p>だから Cardano 側で一緒に仕事を始めたとき、Ethereum で TVL を増やすのにも大きな助けになると気づきました。</p>
+  <p>私たちのチームはどちらかというと Cardano のエコシステムの出身なので、彼らと彼らの DeFi の専門知識に頼ってきました。戦略の組み立てや Euler のボールトの設定で、本当に大きな助けになっています。</p>
+  <p>ボールトのキュレーションもしています。彼らは Ethereum のあらゆる DeFi プロトコルを見てきた人たちで、Euler を、いわば与信のデスクのように運営できるんです。</p>
+  <p>何を借りられるかを決め、上限を設定し、キャップを設定し、市場の動きに合わせてさまざまなパラメータをリアルタイムで調整する。</p>
+  <p>今お話ししたインセンティブ・プログラムの設計も手伝ってくれています。ボールトが実際に機能し、DeFi の戦略が実際に機能するように。</p>
+  <p>それが小口のユーザーや私たちのステーブルコインの保有者にとってなぜ大事かというと、悪いことが起きないように、市場がおかしな動き方をしないように、破綻が起きないようにすることを仕事にしている、独立したプロの組織がいる、ということだからです。つまり、私たちが自分の宿題を自分で採点しているわけではない、ということです。</p>
+  <p>だから、彼らと一緒に、DeFi の戦略をより責任ある形で設計しています。</p></div>
+</div>
+
+<div class="sec">パートナーを選ぶ 3 つの基準</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>あなたの宿題を採点するつもりはないけれど、Seny、少しパートナーシップの話に戻らせて。誰と組むか、誰と組む価値があるかを、どう決めているの？</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>ええ。</p>
+  <p>かなり広い質問ですね。私の仕事でいうと、パートナーシップに求めるものは主に 3 つあります。1 つ目は流動性。</p>
+  <p>ステーブルコインにとってはとくに流動性が鍵です。大きな額でも、スリッページを小さく出入りできるよう助けてくれるパートナーが必要です。</p>
+  <p>つまり分散型取引所と組むことで、Cardano 側では SundaeSwap が本当に素晴らしいパートナーでした。</p>
+  <p>今は Uniswap にプールがありますが、マーケットメイカーと組んで、彼らが資本効率の最も良い形でプールを管理できるようにすることも大事です。</p>
+  <p>資本効率を考えて流動性を設計する。そこはマーケットメイクのパートナーに頼ることになります。これが 1 つ目の観点。2 つ目は、言ったとおり、実用性です。</p>
+  <p>人々がステーブルコインで何かをできるようにするプロトコルと組むこと。</p>
+  <p>レンディング市場やボールト——さっき言った Euler と AlphaGrowth、それから Cardano のエコシステムの Liqwid。Strike Finance もそうです。</p>
+  <p>Strike Finance は Cardano のエコシステムでもとても人気のあるパートナーシップでした。sUSDrf が彼らの無期限先物の取引ボールトのベース資産になったときです。</p>
+  <p>あれはとても人気のある商品で、かなり魅力的な利回りが得られました。それからウォレット、インフラの提供者、さっき言ったオラクルもそうです。</p>
+  <p>3 つ目は信頼と信用の観点です。資産の価格がオンチェーンで正しく読めるようにするオラクル。証明（アテステーション）と監査の提供者。</p>
+  <p>HT Digital や NAV Fund Services のような会社と組んでいて、ステーブルコインを裏付けているものを人々が信頼できるように、資産が私たちの言うとおりのものであることをオンチェーンで検証できるようにしています。</p>
+  <p>セキュリティ、監査の提供者——そういうパートナーもそうです。つまり、流動性、実用性、信頼と信用。</p>
+  <p>それを提供する助けになってくれる相手なら、私にとって面白いパートナーシップです。ただロゴを交換するだけではなく。</p></div>
+</div>
+
+<div class="sec">機関投資家と TVL</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>TVL や流動性の点で、もっと大きな機関は来るの？</p>
+  <p>少しだけ予告してもらえる？ 2027 年に何を楽しみにすればいい？</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny <em>(推定)</em></div>
+  <div class="turn-body"><p>ええ、そこは——</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben <em>(推定)</em></div>
+  <div class="turn-body"><p>ごめん、Seny。</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>ええ、機関は間違いなく。</p>
+  <p>私の役割では、当然 TVL が北極星の指標です。プロトコルは、残念ながらと言いますか、TVL の多さで評価されます。</p>
+  <p>皆 DefiLlama に行って、チェーンでもプロトコルでも、TVL の多い順のランキングを見ますから。</p>
+  <p>でも、機関のお金は初日には入ってきません。機関向けの仕組みが整うのを待つんです。</p>
+  <p>プロトコルのまわりに機関水準の基準が必要です。多くの機関から、Cardano にはなじみがなく、Ethereum のほうがずっとなじみがある、と言われました。</p>
+  <p>彼らは私たちに Ethereum でローンチしてほしかった。しっかりした監査を整えてほしかった。そして、ボールトをキュレートする AlphaGrowth のような第三者がいてほしかった。</p>
+  <p>こうした資産のリスクを管理できる人たちです。</p>
+  <p>それができた今、いくつもの機関のアロケーターと、かなり長いデューデリジェンスを進めています。DeFi プロトコルに流動性を出す流動性ファンド、マーケットメイクや取引の会社です。</p>
+  <p>何か月も話してきました。注目していてください。この先 1 か月、そして数か月で TVL を増やす約束を、いくつかいただいています。</p>
+  <p>それが大事なのは、腰を据えて留まるお金だからでもあります。小口のお金の出入りは、本質的に予測できません。</p>
+  <p>だから、何か月も留まる約束は、私たちにとってとても大事です。</p>
+  <p>私たちの投資先は、期間の長いプライベートクレジットの機会であることが多い、という事情もあります。</p>
+  <p>実世界で 6〜12 か月といった期間で貸すので、機関の長期の資本があると、こうした機会により予測可能な形でお金を投じられます。</p>
+  <p>だから私の多くの力は、こうした大口の機関の資金を取りに行くことに注がれています。</p>
+  <p>それに、何か月もかかるデューデリジェンスは、ほかの皆さんにとってもためになります。</p>
+  <p>彼らは準備資産、カストディ、償還の仕組みをストレステストしているからです。ここ数か月の DeFi の出来事を考えると、人々は最高水準を求めます。</p>
+  <p>だから、機関の大口が入ることは信用の良いシグナルでもあります。彼らは深いところまで調べ、プロトコルを良くする手助けをしてくれる。</p>
+  <p>言えるのは、注目していてください、ということだけです。この先数か月で、良い TVL の大口をいくつか決められると思います。</p></div>
+</div>
+
+<div class="sec">報酬が止まっても資金を残すには</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>OK。</p>
+  <p>名前は出さないとして、仮にもっと大きなお金、機関や流動性が入ってきたとする。その TVL が出ていかないようにするには、どう考えている？</p>
+  <p>循環の話だよね。来ては去る、それが大きなチャンスかもしれない。報酬が止まったときに TVL が出ていかないようにするには？</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>ええ。落とし穴は、ただお金を置いておくだけの人にお金を払うことです。そうすると、上乗せの報酬が止まった日に出ていってしまう。</p>
+  <p>だから、市場を機能させる特定の部品にお金を払うことだと思います。</p>
+  <p>今走らせている Merkl のキャンペーンと戦略に少し戻ると——インセンティブを付けたキャンペーンです。</p>
+  <p>今、報酬のいちばん大きな部分は、Uniswap の USDrf/USDC プールに行っています。</p>
+  <p>これは正面玄関で、ある意味でこのプロトコルが機能する背骨です。誰でも簡単に出入りできるようにするものだから。</p>
+  <p>流動性は十分にありますし、sUSDrf/USDrf のプールもあるので、ステークしている人は、必要ならクールダウンを待たずにすばやく出られます。</p>
+  <p>それから、USDC の供給にもインセンティブを付けています。USDC はもちろん私たちのステーブルコインではありません。</p>
+  <p>USDrf ではありませんが、Euler での USDC の供給にもインセンティブを付けています。それがなければ、借りる人が借りるものがないからです。</p>
+  <p>つまり、お金を払う部品の 1 つ 1 つが、次の部品をどう機能させるかを考えることです。深い流動性のプールは、貸す人を安心させる。</p>
+  <p>貸す人が来れば、人々はループできる。ループは出来高と手数料を生み、それが報酬が終わったあとも流動性をそこに留める。</p>
+  <p>こうした部品とキャンペーンは、どれも短いものです。</p>
+  <p>言ったとおり、今は戦略ごとに 2 週間のキャンペーンで、調整して、いちばん薄いところや機能していないところに報酬を動かせます。</p>
+  <p>すべてがどう組み合わさるかを、戦略的に考えることです。</p>
+  <p>そうやって、AlphaGrowth やチームと一緒に、多くの時間をかけて考えています。</p></div>
+</div>
+
+<div class="sec">R-Points と RFG</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>話があちこちに飛んだね。</p>
+  <p>先に断っておくけど、別の話題に移る。Ethereum の時代になった今、R-Points と RFG トークンはどう関わってくるの？</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>ええ。</p>
+  <p>今の報酬は、実は現金、USDC で払っています。RFG は今のところ存在しないので。</p>
+  <p>RealFi が初めての方のために言うと、RFG は RealFi プロトコルのガバナンストークンで、RealFi Governance だから RFG です。まだ発行されていないので、RFG は存在しません。</p>
+  <p>でも R-Points を通じて得られるようになります。R-Points は参加に対するロイヤルティ・ポイントのプログラムで、紹介や流動性の提供などに付きます。</p>
+  <p>ほかのインセンティブに加えて、シーズンごとの期間でいろいろなポイントのキャンペーンを行います。</p>
+  <p>シーズンをまたいでポイントを得られて、チームが定める換算レートで RFG に換わる、という形です。RFG の時期は今のところ決まっていません。</p>
+  <p>来年に予定している、ということです。いずれにせよ、R-Points はいつか RFG に換わります。</p></div>
+</div>
+
+<div class="sec">ループとそのリスク</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>ループの話が出たけれど、はっきりさせておきたいのは、あれは金融助言ではないということ。ループには清算のリスクがあるよね？ そうだと思う。</p>
+  <p>その話を——</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>ええ、喜んで。ループの話をしましょう。</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben <em>(推定)</em></div>
+  <div class="turn-body"><p>でないと、私が叱られるかもしれないからね。</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>では、ループとは何か、私が話してきた Euler のボールトがどこに位置するのか。</p>
+  <p>sUSDrf——私たちの利回りの付くステーブルコイン——を担保として預け、それを担保にステーブルコイン、たとえば USDC を借りて、それをさらに sUSDrf に替える。</p>
+  <p>これを何度か繰り返せます。</p>
+  <p>sUSDrf の利回り——目標の 8〜10% ——と、それを担保に借りるコストの差に、ループの回数を掛けたものが、より高い利回りを生みます。</p>
+  <p>つまりポジションにレバレッジをかけている。そうすることで sUSDrf の利回りを増幅できる。1 回か 2 回ループすれば、利回りと借入コストの差をより多く得られる。</p>
+  <p>そうやって利回りを増幅するわけです。もちろん、これはより上級の戦略なので、おっしゃるとおりリスクがあります。</p>
+  <p>リスクを受け入れられる必要があります。リスクとは、たとえば借入金利が利回りを上回ること。そうなると、ポジションがコストを生み始めます。</p>
+  <p>借入金利が跳ね上がったのにループのポジションを持ったままだと、逆に働き始める。もう 1 つのリスクは、sUSDrf を担保にしていることです。</p>
+  <p>担保の価格が Euler の清算の引き金を下回れば、清算されます。だから必ず——</p>
+  <p>レバレッジをかければかけるほど、清算の価格に近づきます。</p>
+  <p>だからポジションを見張って、安全な範囲にいること、担保の価格が動いても十分な余裕があることを確かめる必要があります。</p>
+  <p>それから、これが機能するには周囲の流動性が要ります。だから Uniswap に USDrf/USDC と sUSDrf/USDrf のプールを用意したんです。</p>
+  <p>Euler の位置づけは、sUSDrf を担保に安全に借りられる場所が要るとき、ということです。キュレートされたボールトでは、AlphaGrowth のようなプロが、どれだけ借りられるか、上限、清算の速さを決めます。TradFi の取引デスクのリスク管理に少し似ています。</p>
+  <p>そしてそれは、利回りの付くステーブルコインが他の場所でどう育ってきたかにとっても、とても大事です。</p></div>
+</div>
+
+<div class="sec">利回り付きステーブルコインはどう育ったか</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>いい指摘だね。野生で動いているのを見るという話を聞いていて、すごいと思った。ずっと待っていたからね。でも、そこが肝心なところだ。</p>
+  <p>こういうものはどう育つのか。他のステーブルコインのように、と言っていたけれど、コミュニティ主導と機関主導はどのくらいの割合？ 感覚はある？</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>いい質問です。ええと、すみません。</p>
+  <p>良い分析がありました。誰がやったか思い出せないのですが——</p>
+  <p>Arrakis というプロトコルが、利回りの付くステーブルコイン、Ethena や Sky（Sky USDS）のような大きなものについての調査を公開していたと思います。どう育ったか、レバレッジのループ戦略がこうしたステーブルコインの成長をどう可能にしたか、を見ていました。</p>
+  <p>Ethena は良い例で、固定金利で利回りを取引するプロトコルの Pendle と統合しました。</p>
+  <p>そうしたとたん、人々が USDe の PT トークンでループを始め、それが Aave で受け入れられ、しかもかなり魅力的な LTV で受け入れられた。</p>
+  <p>それで Ethena の TVL を大きく押し上げることができた。面白い事例でした。</p>
+  <p>Arrakis はこの分析で、ポジションの大きさも見ていたと思います。</p>
+  <p>それを見ると、多くは機関のウォレットから来ているのがかなりはっきりしていると思います。</p>
+  <p>大きな額を持つポジションです。取引の会社や DeFi ファンド、流動性ファンドは、期待リターン、ハードルレートがたいてい高い。</p>
+  <p>だから、私たちの 8〜10% のようなリターンを、こうしたループ戦略で何回かループして 14、15% 以上に近づけられることは、彼らが社内のファンドのハードルレートを満たすうえで魅力的になります。</p></div>
+</div>
+
+<div class="sec">データの見え方 — Token Terminal と DefiLlama</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>2027 年の戦略のうち、どのくらいが——アナリスト、データを分析する人、クオンツ、Dune、DefiLlama のことを考えているんだけど。</p>
+  <p>これらが最上位のものかどうかは分からないけれど、こうした機関から私たちはどれくらい見えるようになるの？ それはパートナーシップの取り組みの一部？</p>
+  <p>アナリスト向けやデータ向けの API など、こうした利回りや数字が、しかるべき場所で実際に見えるようにすること。</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>ええ、もちろん。私たちは Token Terminal に載っています。</p>
+  <p>たとえば Token Terminal とはパートナーシップがあります。Token Terminal は、とくにファンドや機関向けの大きなデータ提供者です。</p>
+  <p>面白いことに、彼らはダッシュボードと社内のレイアウトを変えて、とくに利回りに重点を置くようにしました。</p>
+  <p>利回りのダッシュボードがあって、今トップページで「yields」をクリックすると、USDrf がトップ 10 に入っているはずです。前に見たときはトップ 10 にいました。</p>
+  <p>ですから、こうしたデータのパートナーシップは鍵です。</p>
+  <p>Ethereum に乗った今、私たちのデータの流れが DefiLlama のようなプラットフォームにも正しく反映されるよう取り組んでいます。多くの人が DefiLlama で利回りを探し、ステーブルコインの利回りを比べるので。</p>
+  <p>TVL や金額などで絞り込むこともできます。その一部はすでに整っています。</p>
+  <p>もちろん、常にもっと機会を探していて、2027 年に向けて取り組んでいる面白いこともほかにたくさんあります。</p>
+  <p>来年は、もっと多くの場所で USDrf を見つけられるようになるはずです。それについても喜んで話します。</p></div>
+</div>
+
+<div class="sec">チャットから — 他のチェーン、使える地域</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>チャットから質問がいくつか。</p>
+  <p>参加者C が聞いていたのは、RealFi は Cardano と EVM の先に行くのか、それとも当面は Ethereum での開発に集中して、ほかに目を向けるのはそのあとか、ということ。</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>正直に言うと、今は、エンジニアリングチームがこの 2 つのまったく異なるチェーンでの構築で、すでに目覚ましい仕事をしてきました。</p>
+  <p>Cardano で作るのと Ethereum で作るのは、まったく別のことです。</p>
+  <p>この 2 つのチェーンをかなり速い期間で出し、年内にすべてを出せたことは、すでにとても見事だと思いますし、私たちの頭の 100% を占めてきました。</p>
+  <p>来年に向けては、ROI（投資対効果）の問題です。</p>
+  <p>エコシステムの支援にとくに関心があって、たとえば実世界の資産に裏付けられたプロジェクトに重点を置き、助成金やインセンティブの予算を出してそのチェーンでの成長を助けてくれる、という別のチェーンがあれば、間違いなく興味の対象になりえます。</p>
+  <p>さっき言ったとおり、Ethereum を出すことに全力を注いできたので、今のところあまり探ってはいません。</p>
+  <p>でも、EVM 互換になった今、可能性は開けます。</p>
+  <p>EVM に乗れば、たとえばレイヤー 2 のエコシステムや、Arc のような EVM 系の別のチェーンに行くのはかなり簡単です。</p>
+  <p>だから、やる価値があって、エンジニアリングの労力に見合うものがあれば、やらない理由はありません。</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>いいね。参加者I が、RealFi はどこから使えるのか、と聞いている。</p>
+  <p>それについて出せる最新情報はないと思う。これは——私たちの担当外だよね、Seny？ 弁護士と CEO が詰めることだと思う。</p>
+  <p>ただ、RealFi は野に放たれている。DeFi は野生だ。Ethereum やこうしたプロトコルにいれば、その多くはパーミッションレス（誰でも使える）だ。</p>
+  <p>でも、RealFi 自身から近いうちにその件の更新が出ることはないと思う。</p></div>
+</div>
+
+<div class="sec">2027 年に向けて</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>本当に面白かった、Seny。私が聞かなかったけれど聞くべきだったことはある？</p>
+  <p>私が考えていなかったことで、話したいこと、取り上げたいことはある？</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny <em>(推定)</em></div>
+  <div class="turn-body"><p>ええ、まあ——皆、年の締めくくりに入っていますよね。</p>
+  <p>皆、先を見ていると思います。</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>Seny、あなたは「良い子」リスト？ それとも「悪い子」リスト？</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny <em>(推定)</em></div>
+  <div class="turn-body"><p>え？ すみません。</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>良い子リストと悪い子リスト、どっちに載ってる？ 石炭をもらうの？ いや、良い子リストに決まってるか。</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>どうでしょう。CEO に聞かないと。ともかく、皆さん、私たちは来年を見ています。来年が楽しみです。</p>
+  <p>取り組んでいる機会やことがたくさんあります。もっと多くの venue——DeFi にあまりなじみのない人でも USDrf を見つけられる場所——が増えるといい。</p>
+  <p>earn プログラムとの統合の可能性も。</p>
+  <p>世に出た今、錨を下ろし、ここから育てられるプロダクトができたので、取引所のプログラムでも、フィンテックでも、ウォレットでも、何であれ、できるだけ多くの場所で届けたいと思っています。</p>
+  <p>来年は、できるだけ多くの場所で私たちを知ってもらいたい。そしてコミュニティへのお願いは、皆さんはこの旅に一緒にいる、ということです。</p>
+  <p>ぜひ今、Ethereum で RealFi を使ってみてください。使い勝手はどうか、ぎこちないところはないか、いろいろ触ってみて、遠慮なくフィードバックをください。</p>
+  <p>そして、このコールにいて、RealFi と統合し、自分のアプリケーションで USDrf を使えるチャンスがあると思うものを作っているなら、あるいは何か面白い配布の切り口があると思うなら、ぜひ私に話しかけてください。</p>
+  <p>新しいパートナーシップ、互いに得をする新しい機会、面白いことを一緒にやれる新しい人を、いつも探しています。</p></div>
+</div>
+
+<div class="sec">締め</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>いいね。ありがとう、Seny。</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny <em>(推定)</em></div>
+  <div class="turn-body"><p>来年に向けて、Decentralized Adventures を仕込んでいるといいですね。</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben</div>
+  <div class="turn-body"><p>チームの同僚 2 人と取り組んでいて、まだ範囲を詰めているところ。</p>
+  <p>でも、ローンチできるものにかなり近づいている。いい感じだよ。Seny、来てくれて本当にありがとう。チャットにほかに質問はある？</p>
+  <p>Seny に質問がある人は、今が絶好のタイミング。ステージに上がって話したい人は、手を挙げてくれてもいい。</p>
+  <p>質問がなければ、喜んで Seny を野に放つとしよう。素晴らしい仕事をありがとう、Seny。</p>
+  <p>あなたがチームでいちばん働き者の一人だと知っているし、皆それに感謝している。</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who">Seny</div>
+  <div class="turn-body"><p>ありがとう。呼んでくれてありがとう。</p>
+  <p>参加してくれた皆さんもありがとう。皆さんが良い年の締めくくりを迎えられますように。来年は相場が上向くといいですね。</p></div>
+</div>
+
+<div class="turn">
+  <div class="turn-who host">Ben <em>(推定)</em></div>
+  <div class="turn-body"><p>ありがとう、皆さん。</p>
+  <p>ありがとう、また近いうちに。ありがとう。</p></div>
+</div>
+<!--/content-->
+
+<nav class="docnav">
+  <span class="docnav-label">英語の原文を訳したもの。固有名詞の誤変換は直してある。</span>
+  <a href="./">まとめ</a>
+  <a href="./transcript-ja.html" aria-current="page">日本語全文</a>
+  <a href="./transcript-en.html">英語全文（原文）</a>
+  <a href="../">← 全セッション</a>
+</nav>
+
+<footer>
+  <p>RealFi Office Hours archive</p>
+</footer>
+
+</div>
+</body>
+</html>

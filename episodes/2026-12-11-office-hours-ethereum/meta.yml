@@ -1,0 +1,70 @@
+slug: 2026-12-11-office-hours-ethereum
+title: RealFi Office Hours — Ethereum & Partnerships
+title_en: RealFi Office Hours — Ethereum & Partnerships
+date: 2026-12-11
+series: realfi-office-hours   # shared/series.yml のキー
+series_no: 12                 # RealFi Office Hours の通し番号（回の実施順）。
+                              # 告知に番号は付いていない。#11 の次の回なので 12 とした
+
+# 匿名化の判定
+#
+# **partial。**依頼は「今までと同様に」。公式の告知が "Live conversation and Q&A with
+# Seny Orlov, Hosted by Ben O'Hanlon" と 2 名をフルネームで出しているので、発話した 2 名は
+# 実名のまま扱う。冒頭で名前を呼ばれた聴衆、チャットの質問者、社内で名前が挙がった人物
+# （CEO・投資チームの 2 人・同僚 2 人）は匿名化した。依頼者が許諾できるのはチームの分までで、
+# 聴衆の第三者の分ではないため（CLAUDE.md「判断がつかないときは匿名化する側に倒す」）。
+#
+# tools/check.py の NAMES には「残してはいけない名前」だけを入れてある。
+#
+# **回をまたぐ影響（依頼者に伝える）**: この登壇者は go-to-market とパートナーシップの責任者。
+#   - #5（2026-08-06 GTM 回、全員匿名）の `登壇者A` は同じ役職の人物で、あの回では経歴
+#     （勤務先の銀行名・L2・マーケットメイクの会社）まで業種の記述に置き換えていた。この回で
+#     実名と経歴が出るので、#5 の登壇者A が誰かは実質的に分かる。
+#   - #9（全員匿名）で「GTM 担当」、#11 で [a colleague]（「GTM かプロダクトの人」の直後に
+#     呼びかけられた相手）として匿名化した人物とも結びつく。
+#   告知が実名と役職を公開しているので実害は小さいと判断した。実名はこの回のページの中だけに
+#   とどめ、docs/index.html と shared/ では役割（進行役 / GTM 責任者）で書いている。
+chatham_house_rule: partial
+
+platform: Discord（メインステージ）   # 告知に "RealFi Discord Main Stage"
+duration: unknown                    # 原本に時刻はない。告知は開始 14:30 GMT のみ
+attendees: unknown
+
+speakers:
+  - Ben                       # 進行役。コミュニティ担当。#6〜#8・#10・#11 と同じ人物
+  - Seny                      # go-to-market とパートナーシップの責任者。告知の綴りは Seny Orlov。
+                              # 音声（原本）では別の綴りで聞こえていたので、告知に合わせて直した
+
+# 聴衆。登場順に A〜I。ほとんどは冒頭の挨拶で名前が呼ばれただけ。
+questioners:
+  - 参加者A                    # 挨拶
+  - 参加者B                    # 挨拶
+  - 参加者C                    # 挨拶。チャットで「Cardano と EVM の先に行くのか」
+  - 参加者D                    # 挨拶
+  - 参加者E                    # 挨拶
+  - 参加者F                    # 挨拶（参加者I と同一人物の可能性があるが、推測でまとめない）
+  - 参加者G                    # 挨拶
+  - 参加者H                    # 挨拶
+  - 参加者I                    # チャットで「RealFi はどこから使えるのか」
+# 社内で名前が挙がった人物: CEO（3 か所）、投資チームの 2 人（#8 の Office Hours の話者）、
+# Decentralized Adventures に取り組む同僚 2 人。いずれも役割に置き換えた。
+
+speaker_labels: inferred      # 原本に話者ラベルがない。文脈から割り当てた
+timestamps: none              # 原本に時刻がない
+
+# 固有名詞は依頼者が確認したテキスト（ファイル名 *_corrected_1.txt）。直したのは次のとおり。
+proper_nouns_corrected: by_requester_then_generator
+corrections:
+  - "登壇者の名前 → Seny（告知の綴り。音声の聞こえ方とは違う）"
+  - "ARM programs → earn programs（直後に「取引所、フィンテック、ウォレットのプログラム」と続くので、取引所などの利回りプログラムと読める）"
+# 直していないもの: 「Barb」「QRock」（登壇者の職歴。何を指すか確認できないので聞こえたまま）。
+# 「Euler」の読み方についてのやり取り（「Euler と読む人も Euler と読む人もいる」）は、
+# 文字では区別がつかないがそのまま残した。
+
+# 画面共有もスライドもなし（依頼者確認済み。音声のみ）。
+slides:
+  shown: false
+
+source:
+  audio: null
+  video: null
